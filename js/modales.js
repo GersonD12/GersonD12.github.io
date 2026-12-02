@@ -1,0 +1,202 @@
+// Genera el contenido de los modales a partir de data/contenido.js
+import { contenido as C } from '../data/contenido.js';
+
+const modal = document.getElementById('modal');
+const tarjeta = modal.querySelector('.modal__tarjeta');
+const cuerpo = document.getElementById('modal-contenido');
+let anterior = null;
+
+// ---------- utilidades seguras ----------
+const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const enlace = (s) => {
+  try {
+    const u = new URL(s, location.href);
+    return ['http:', 'https:', 'mailto:'].includes(u.protocol) ? esc(u.href) : '#';
+  } catch {
+    return '#';
+  }
+};
+
+const color = (c, defecto = '#5b8cff') => (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c || '') ? c : defecto);
+const lista = (a) => (Array.isArray(a) ? a : []);
+const parrafos = (t) => esc(t).split(/\n\s*\n/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+
+function spotify(link) {
+  const m = String(link || '').match(/open\.spotify\.com\/(?:intl-\w+\/)?(?:embed\/)?(playlist|album|artist|track|show|episode)\/([A-Za-z0-9]+)/);
+  return m ? { url: `https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`, alto: m[1] === 'track' ? 152 : 352 } : null;
+}
+
+const iniciales = (nombre) =>
+  String(nombre || '?').trim().split(/\s+/).map((s) => s[0]).slice(0, 2).join('').toUpperCase();
+
+const cabecera = (icono, titulo, sub) => `
+  <header class="m-cabeza">
+    <span class="m-icono" aria-hidden="true">${icono}</span>
+    <div><h2 id="modal-titulo">${esc(titulo)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div>
+  </header>`;
+
+const iconoApp = (p) =>
+  `<span class="m-icono m-icono--app" style="--c:${color(p.color)}" aria-hidden="true">${
+    p.icono ? `<img src="${esc(p.icono)}" alt="">` : esc(p.emoji || '📱')
+  }</span>`;
+
+// ---------- vistas ----------
+const vistas = {
+  sobreMi: () => {
+    const s = C.sobreMi || {};
+    const datos = Object.entries(s.datos || {});
+    const ahora = Object.entries(s.ahora || {});
+    return `
+    <header class="m-cabeza">
+      <span class="m-icono m-icono--foto" aria-hidden="true">
+        ${esc(iniciales(C.nombre))}${C.foto ? `<img src="${esc(C.foto)}" alt="" data-respaldo>` : ''}
+      </span>
+      <div><h2 id="modal-titulo">${esc(C.nombre)}</h2>${C.titulo ? `<p>${esc(C.titulo)}</p>` : ''}</div>
+    </header>
+    ${C.estado ? `<p class="estado"><i aria-hidden="true"></i>${esc(C.estado)}</p>` : ''}
+    ${s.bio ? `<div class="m-texto">${parrafos(s.bio)}</div>` : ''}
+    ${datos.length ? `<h3 class="m-sub">Datos rápidos</h3><dl class="datos">${datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${ahora.length ? `<h3 class="m-sub">Ahora mismo</h3><ul class="ahora">${ahora.map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')}</ul>` : ''}
+    ${lista(s.gustos).length ? `<h3 class="m-sub">Cosas que me gustan</h3><div class="chips chips--calidos">${s.gustos.map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
+    ${lista(s.enlaces).length ? `<div class="enlaces">${s.enlaces.map((e, i) => `<a class="boton${i ? ' boton--sec' : ''}" href="${enlace(e.url)}" target="_blank" rel="noopener">${esc(e.texto)} ↗</a>`).join('')}</div>` : ''}`;
+  },
+
+  juegos: () =>
+    cabecera('🎮', 'Mis juegos favoritos', 'Lo que juego cuando cierro el editor') +
+    `<div class="rejilla">${lista(C.juegos)
+      .map(
+        (j) => `
+      <article class="juego">
+        <div class="juego__portada" style="--c:${color(j.color, '#5b3df5')}">${
+          j.portada ? `<img src="${esc(j.portada)}" alt="Portada de ${esc(j.nombre)}" loading="lazy">` : `<span aria-hidden="true">${esc(j.emoji || '🎮')}</span>`
+        }</div>
+        <h3>${esc(j.nombre)}</h3>
+        ${j.plataforma ? `<p class="juego__plat">${esc(j.plataforma)}</p>` : ''}
+        ${j.nota ? `<p class="juego__nota">${esc(j.nota)}</p>` : ''}
+      </article>`,
+      )
+      .join('')}</div>`,
+
+  redes: () =>
+    cabecera('📱', 'Encuéntrame en', 'Sígueme, escríbeme o mándame un meme') +
+    `<div class="redes">${lista(C.redes)
+      .map(
+        (r) => `
+      <a class="red" href="${enlace(r.url)}" target="_blank" rel="noopener" style="--c:${color(r.color, '#444')}">
+        <span class="red__icono" aria-hidden="true">${esc(r.emoji || r.nombre?.[0] || '•')}</span>
+        <span class="red__texto"><strong>${esc(r.nombre)}</strong><small>${esc(r.usuario)}</small></span>
+        <span class="red__flecha" aria-hidden="true">↗</span>
+      </a>`,
+      )
+      .join('')}</div>`,
+
+  musica: () => {
+    const m = C.musica || {};
+    const sp = spotify(m.playlist);
+    return (
+      cabecera('🎧', 'Mi música', 'Lo que suena mientras programo') +
+      (sp
+        ? `<iframe class="spotify" src="${sp.url}" height="${sp.alto}" loading="lazy" title="Mi música en Spotify"
+             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`
+        : '') +
+      (lista(m.artistas).length
+        ? `<h3 class="m-sub">Artistas en repetición</h3><div class="chips">${m.artistas.map((a) => `<span>${esc(a)}</span>`).join('')}</div>`
+        : '') +
+      (lista(m.canciones).length
+        ? `<h3 class="m-sub">Canciones favoritas</h3><ol class="canciones">${m.canciones
+            .map(
+              (c, i) => `
+          <li>
+            <span class="num">${String(i + 1).padStart(2, '0')}</span>
+            <div><strong>${esc(c.titulo)}</strong><small>${esc(c.artista)}</small></div>
+            ${c.url ? `<a href="${enlace(c.url)}" target="_blank" rel="noopener" aria-label="Escuchar ${esc(c.titulo)}">▶</a>` : ''}
+          </li>`,
+            )
+            .join('')}</ol>`
+        : '')
+    );
+  },
+
+  lenguajes: () =>
+    cabecera('⌨️', 'Lenguajes que hablo', 'Con la computadora, claro') +
+    `<div class="teclas">${lista(C.lenguajes)
+      .map((l) => {
+        const nivel = Math.max(0, Math.min(100, Number(l.nivel) || 0));
+        return `
+      <div class="tecla" style="--c:${color(l.color, '#40c4ff')}">
+        <span class="tecla__nombre">${esc(l.nombre)}</span>
+        ${l.experiencia ? `<span class="tecla__exp">${esc(l.experiencia)}</span>` : ''}
+        <div class="barra" role="meter" aria-label="Nivel de ${esc(l.nombre)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${nivel}"><i style="width:${nivel}%"></i></div>
+      </div>`;
+      })
+      .join('')}</div>`,
+
+  // Lista de proyectos: se usa si el 3D no carga
+  proyectos: () =>
+    cabecera('🖥️', 'Mis proyectos', 'Toca una app para ver más') +
+    `<div class="apps">${lista(C.proyectos)
+      .map((p) => `<button class="app" type="button" data-proyecto="${esc(p.id)}">${iconoApp(p)}<span>${esc(p.nombre)}</span></button>`)
+      .join('')}</div>`,
+};
+
+function vistaProyecto(p) {
+  const datos = Object.entries(p.datos || {});
+  return `
+    <header class="m-cabeza">
+      ${iconoApp(p)}
+      <div><h2 id="modal-titulo">${esc(p.nombre)}</h2>${p.resumen ? `<p>${esc(p.resumen)}</p>` : ''}</div>
+    </header>
+    ${lista(p.tecnologias).length ? `<div class="chips">${p.tecnologias.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    ${p.descripcion ? `<h3 class="m-sub">La historia</h3><div class="m-texto">${parrafos(p.descripcion)}</div>` : ''}
+    ${datos.length ? `<h3 class="m-sub">Datos</h3><dl class="datos">${datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${lista(p.capturas).length ? `<h3 class="m-sub">Capturas</h3><div class="capturas">${p.capturas.map((src) => `<img src="${esc(src)}" alt="Captura de ${esc(p.nombre)}" loading="lazy">`).join('')}</div>` : ''}
+    ${lista(p.enlaces).length ? `<div class="enlaces">${p.enlaces.map((e, i) => `<a class="boton${i ? ' boton--sec' : ''}" href="${enlace(e.url)}" target="_blank" rel="noopener">${esc(e.texto)} ↗</a>`).join('')}</div>` : ''}`;
+}
+
+// ---------- abrir / cerrar ----------
+function abrir(html) {
+  if (modal.hidden) anterior = document.activeElement;
+  cuerpo.innerHTML = html;
+  // si la foto no existe, se quita y quedan las iniciales
+  cuerpo.querySelectorAll('img[data-respaldo]').forEach((img) => img.addEventListener('error', () => img.remove()));
+  modal.hidden = false;
+  tarjeta.scrollTop = 0;
+  modal.querySelector('.modal__cerrar').focus({ preventScroll: true });
+}
+
+export const abrirSeccion = (id) => vistas[id] && abrir(vistas[id]());
+export const abrirProyecto = (p) => abrir(vistaProyecto(p));
+export const modalAbierto = () => !modal.hidden;
+
+export function cerrarModal() {
+  if (modal.hidden) return;
+  modal.hidden = true;
+  cuerpo.innerHTML = ''; // detiene el reproductor de Spotify si estaba sonando
+  if (anterior && document.contains(anterior)) anterior.focus({ preventScroll: true });
+}
+
+modal.addEventListener('click', (e) => {
+  if (e.target.closest('[data-cerrar]')) return cerrarModal();
+  const boton = e.target.closest('[data-proyecto]');
+  if (boton) {
+    const p = lista(C.proyectos).find((x) => x.id === boton.dataset.proyecto);
+    if (p) abrirProyecto(p);
+  }
+});
+
+// Mantiene el foco del teclado dentro del modal
+modal.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const focos = [...tarjeta.querySelectorAll('a[href], button, iframe, [tabindex]:not([tabindex="-1"])')];
+  if (!focos.length) return;
+  const [primero, ultimo] = [focos[0], focos[focos.length - 1]];
+  if (e.shiftKey && document.activeElement === primero) {
+    e.preventDefault();
+    ultimo.focus();
+  } else if (!e.shiftKey && document.activeElement === ultimo) {
+    e.preventDefault();
+    primero.focus();
+  }
+});
