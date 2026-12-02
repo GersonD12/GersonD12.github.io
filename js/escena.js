@@ -139,7 +139,8 @@ export function construirEscena(scene, pantallas) {
   const metal = M('#b9bcc2', { roughness: 0.3, metalness: 0.8 });
 
   // ---------- cuarto ----------
-  const pared = new THREE.Mesh(new THREE.PlaneGeometry(90, 40), M('#c9ae86', { roughness: 0.95 }));
+  // pared color blanco hueso
+  const pared = new THREE.Mesh(new THREE.PlaneGeometry(90, 40), M('#e8e0d0', { roughness: 0.95 }));
   pared.receiveShadow = true;
   pared.position.set(0, 8, -3.9);
   scene.add(pared);

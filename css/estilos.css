@@ -39,7 +39,13 @@ body {
   left: 24px;
   z-index: 5;
   pointer-events: none;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+  /* fondo oscuro para que se lea sobre la pared clara */
+  padding: 10px 16px 11px;
+  border-radius: 16px;
+  background: rgba(20, 14, 10, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 .marca h1 { font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
 .marca p { color: var(--suave); font: 400 13px/1.4 var(--mono); margin-top: 2px; }

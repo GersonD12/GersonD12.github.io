@@ -48,10 +48,11 @@ const vistas = {
     const s = C.sobreMi || {};
     const datos = Object.entries(s.datos || {});
     const ahora = Object.entries(s.ahora || {});
+    const avatar = C.fotoPerfil || C.foto;
     return `
     <header class="m-cabeza">
       <span class="m-icono m-icono--foto" aria-hidden="true">
-        ${esc(iniciales(C.nombre))}${C.foto ? `<img src="${esc(C.foto)}" alt="" data-respaldo>` : ''}
+        ${esc(iniciales(C.nombre))}${avatar ? `<img src="${esc(avatar)}" alt="" data-respaldo>` : ''}
       </span>
       <div><h2 id="modal-titulo">${esc(C.nombre)}</h2>${C.titulo ? `<p>${esc(C.titulo)}</p>` : ''}</div>
     </header>

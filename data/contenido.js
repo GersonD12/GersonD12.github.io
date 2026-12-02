@@ -7,16 +7,17 @@
 // Colores: usa formato hexadecimal, por ejemplo "#40c4ff".
 
 export const contenido = {
-  nombre: 'Tu Nombre',
+  nombre: 'Gerson Pérez Menchú',
   titulo: 'Flutter developer · hago apps',
   estado: 'Abierto a nuevos proyectos', // pon '' para ocultarlo
 
   // Tu foto es el FONDO DE PANTALLA del monitor (horizontal se ve mejor, ~1600x900).
-  // También aparece redonda en el modal "Sobre mí".
   foto: 'assets/foto.jpg',
+  // Foto cuadrada de tu cara para el círculo del modal "Sobre mí" (si la quitas, usa "foto").
+  fotoPerfil: 'assets/perfil.jpg',
   // Qué parte de la foto se ve en el monitor: x 0 = izquierda, 1 = derecha; y 0 = arriba, 1 = abajo.
   // Las apps van a la derecha y tu nombre abajo a la izquierda; mueve esto si te tapan la cara.
-  fondoEnfoque: { x: 0.5, y: 0.4 },
+  fondoEnfoque: { x: 0.5, y: 0.1 },
 
   // 👋 Se abre al tocar tu nombre en el monitor
   sobreMi: {
@@ -104,8 +105,8 @@ export const contenido = {
 
   // 📱 Teléfono en el trípode
   redes: [
-    { nombre: 'GitHub', usuario: '@tuusuario', url: 'https://github.com/', emoji: '🐙', color: '#30363d' },
-    { nombre: 'LinkedIn', usuario: 'Tu Nombre', url: 'https://www.linkedin.com/', emoji: 'in', color: '#0a66c2' },
+    { nombre: 'GitHub', usuario: '@GersonD12', url: 'https://github.com/GersonD12', emoji: '🐙', color: '#30363d' },
+    { nombre: 'LinkedIn', usuario: 'Gerson Pérez Menchú', url: 'https://www.linkedin.com/', emoji: 'in', color: '#0a66c2' },
     { nombre: 'Instagram', usuario: '@tuusuario', url: 'https://www.instagram.com/', emoji: '📸', color: '#d6249f' },
     { nombre: 'Correo', usuario: 'tu@correo.com', url: 'mailto:tu@correo.com', emoji: '✉️', color: '#2e7d5b' },
   ],
