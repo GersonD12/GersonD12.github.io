@@ -86,8 +86,14 @@ const vistas = {
       .map(
         (r) => `
       <a class="red" href="${enlace(r.url)}" target="_blank" rel="noopener" style="--c:${color(r.color, '#444')}">
-        <span class="red__icono" aria-hidden="true">${esc(r.emoji || r.nombre?.[0] || '•')}</span>
-        <span class="red__texto"><strong>${esc(r.nombre)}</strong><small>${esc(r.usuario)}</small></span>
+        <span class="red__icono" aria-hidden="true">${
+          r.icono ? `<img src="${esc(r.icono)}" alt="">` : esc(r.emoji || r.nombre?.[0] || '•')
+        }</span>
+        <span class="red__texto">
+          <strong>${esc(r.nombre)}${r.tipo ? ` <em class="red__tipo">${esc(r.tipo)}</em>` : ''}</strong>
+          <small>${esc(r.usuario)}</small>
+          ${r.descripcion ? `<span class="red__desc">${esc(r.descripcion)}</span>` : ''}
+        </span>
         <span class="red__flecha" aria-hidden="true">↗</span>
       </a>`,
       )

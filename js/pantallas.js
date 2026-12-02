@@ -446,7 +446,7 @@ function pantallaCodigo(renderer) {
 }
 
 // ---------- teléfono del trípode: adelanto de redes ----------
-function pantallaRedes(c, renderer) {
+function pantallaRedes(c, iconos, renderer) {
   const W = 600;
   const H = 264;
   const [cv, ctx] = lienzo(W, H);
@@ -455,20 +455,27 @@ function pantallaRedes(c, renderer) {
   g.addColorStop(1, '#3a1440');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  const redes = (c.redes || []).slice(0, 4);
-  const paso = 120;
+  const redes = (c.redes || []).slice(0, 7);
+  const paso = Math.min(120, (W - 40) / Math.max(1, redes.length));
+  const radio = Math.min(42, paso * 0.4);
   const x0 = W / 2 - ((redes.length - 1) * paso) / 2;
   redes.forEach((r, i) => {
     const x = x0 + i * paso;
     ctx.fillStyle = colorSeguro(r.color, '#7b5cff');
     ctx.beginPath();
-    ctx.arc(x, 110, 42, 0, Math.PI * 2);
+    ctx.arc(x, 110, radio, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = `700 36px ${FUENTE}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(r.emoji || r.nombre?.[0] || '•', x, 112);
+    const icono = iconos[i];
+    if (icono) {
+      const s = radio * 1.05;
+      ctx.drawImage(icono, x - s / 2, 110 - s / 2, s, s);
+    } else {
+      ctx.fillStyle = '#fff';
+      ctx.font = `700 ${Math.round(radio * 0.85)}px ${FUENTE}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(r.emoji || r.nombre?.[0] || '•', x, 112);
+    }
   });
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
   ctx.font = `500 26px ${MONO}`;
@@ -501,13 +508,17 @@ function pantallaTelefono(renderer) {
 }
 
 export async function crearPantallas(c, renderer) {
-  const [foto, ...iconos] = await Promise.all([cargarImagen(c.foto), ...(c.proyectos || []).map((p) => cargarImagen(p.icono))]);
+  const [foto, iconos, iconosRedes] = await Promise.all([
+    cargarImagen(c.foto),
+    Promise.all((c.proyectos || []).map((p) => cargarImagen(p.icono))),
+    Promise.all((c.redes || []).slice(0, 7).map((r) => cargarImagen(r.icono))),
+  ]);
   const principal = pantallaPrincipal(c, foto, iconos, renderer);
   principal.tick();
   return {
     principal,
     codigo: pantallaCodigo(renderer),
-    redes: pantallaRedes(c, renderer),
+    redes: pantallaRedes(c, iconosRedes, renderer),
     telefono: pantallaTelefono(renderer),
   };
 }

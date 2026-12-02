@@ -103,12 +103,18 @@ export const contenido = {
     { nombre: 'Juego favorito 4', plataforma: 'Móvil', nota: 'El que juegas en los builds lentos.', emoji: '👾', color: '#f59e0b' },
   ],
 
-  // 📱 Teléfono en el trípode
+  // 📱 Teléfono en el trípode (las primeras 7 salen en su pantalla)
+  // icono: imagen en assets/redes (si no hay, se usa "emoji").
+  // tipo: etiqueta opcional, por ejemplo 'Técnico' o 'Personal'.
+  // descripcion: una frase opcional sobre lo que publicas ahí.
   redes: [
-    { nombre: 'GitHub', usuario: '@GersonD12', url: 'https://github.com/GersonD12', emoji: '🐙', color: '#30363d' },
-    { nombre: 'LinkedIn', usuario: 'Gerson Pérez Menchú', url: 'https://www.linkedin.com/', emoji: 'in', color: '#0a66c2' },
-    { nombre: 'Instagram', usuario: '@tuusuario', url: 'https://www.instagram.com/', emoji: '📸', color: '#d6249f' },
-    { nombre: 'Correo', usuario: 'tu@correo.com', url: 'mailto:tu@correo.com', emoji: '✉️', color: '#2e7d5b' },
+    { nombre: 'GitHub', usuario: '@GersonD12', url: 'https://github.com/GersonD12', icono: 'assets/redes/github.svg', emoji: '🐙', color: '#30363d', descripcion: '' },
+    { nombre: 'LinkedIn', usuario: 'Gerson Pérez Menchú', url: 'https://www.linkedin.com/in/gerson-p%C3%A9rez-mench%C3%BA-290188347/', icono: 'assets/redes/linkedin.svg', emoji: 'in', color: '#0a66c2', descripcion: '' },
+    { nombre: 'YouTube', tipo: 'Técnico', usuario: '@dreamlab7-7', url: 'https://www.youtube.com/@dreamlab7-7', icono: 'assets/redes/youtube.svg', emoji: '▶️', color: '#e62117', descripcion: '' },
+    { nombre: 'Instagram', tipo: 'Técnico', usuario: '@dream_labgt', url: 'https://www.instagram.com/dream_labgt/', icono: 'assets/redes/instagram.svg', emoji: '📸', color: '#d6249f', descripcion: '' },
+    { nombre: 'TikTok', usuario: '@dreamlab77', url: 'https://www.tiktok.com/@dreamlab77', icono: 'assets/redes/tiktok.svg', emoji: '🎵', color: '#ee1d52', descripcion: '' },
+    { nombre: 'YouTube', tipo: 'Personal', usuario: '@gersonp.m9474', url: 'https://www.youtube.com/@gersonp.m9474', icono: 'assets/redes/youtube.svg', emoji: '▶️', color: '#e62117', descripcion: '' },
+    { nombre: 'Instagram', tipo: 'Personal', usuario: '@davidhttps200', url: 'https://www.instagram.com/davidhttps200/', icono: 'assets/redes/instagram.svg', emoji: '📸', color: '#d6249f', descripcion: '' },
   ],
 
   // 🎧 Audífonos

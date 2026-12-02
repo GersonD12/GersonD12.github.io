@@ -384,7 +384,19 @@ body {
   font-weight: 700;
   color: #fff;
 }
+.red__icono img { width: 22px; height: 22px; }
 .red__texto { display: grid; flex: 1; min-width: 0; }
+.red__tipo {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--suave);
+  font: 500 11px var(--mono);
+  font-style: normal;
+  vertical-align: 2px;
+}
+.red__desc { color: var(--suave); font-size: 13px; line-height: 1.4; margin-top: 4px; }
 .red__texto small { color: var(--suave); font: 400 12.5px var(--mono); overflow: hidden; text-overflow: ellipsis; }
 .red__flecha { color: var(--suave); }
 
