@@ -42,6 +42,74 @@ const iconoApp = (p) =>
     p.icono ? `<img src="${esc(p.icono)}" alt="">` : esc(p.emoji || '📱')
   }</span>`;
 
+// ---------- tarjetas de redes con mini vista previa ----------
+const iconoRed = (r) => (r.icono ? `<img src="${esc(r.icono)}" alt="">` : esc(r.emoji || r.nombre?.[0] || '•'));
+
+function plataforma(url) {
+  try {
+    const host = new URL(url).hostname;
+    return ['github', 'linkedin', 'youtube', 'instagram', 'tiktok'].find((p) => host.includes(p)) || 'otra';
+  } catch {
+    return 'otra';
+  }
+}
+
+// números pseudoaleatorios estables (la vista previa no cambia en cada visita)
+function azarEstable(semilla, n, rango) {
+  let s = [...String(semilla)].reduce((a, ch) => (Math.imul(a, 31) + ch.charCodeAt(0)) >>> 0, 7);
+  return Array.from({ length: n }, () => {
+    s = (Math.imul(s, 1103515245) + 12345) >>> 0;
+    return (s >>> 8) % rango;
+  });
+}
+
+function vistaPrevia(r) {
+  if (r.preview) return `<div class="vp"><img class="vp__img" src="${esc(r.preview)}" alt="" loading="lazy"></div>`;
+  const avatar = r.avatar
+    ? `<img class="vp__avatar" src="${esc(r.avatar)}" alt="">`
+    : `<span class="vp__avatar vp__avatar--icono">${iconoRed(r)}</span>`;
+  const lineas = (n) => `<span class="vp__lineas">${'<i></i>'.repeat(n)}</span>`;
+  const [h1, h2, h3, h4, h5, h6] = azarEstable(r.usuario + r.url, 6, 360);
+
+  switch (plataforma(r.url)) {
+    case 'github': {
+      const celdas = azarEstable(r.usuario, 7 * 22, 6).map((v) => `<i data-n="${Math.max(0, v - 1)}"></i>`).join('');
+      return `<div class="vp vp--github"><div class="vp__fila">${avatar}${lineas(2)}</div><div class="vp__grafica">${celdas}</div></div>`;
+    }
+    case 'linkedin':
+      return `<div class="vp vp--linkedin"><span class="vp__banner"></span><div class="vp__fila">${avatar}${lineas(2)}</div></div>`;
+    case 'youtube':
+      return `<div class="vp vp--youtube">
+        <span class="vp__video" style="--h:${h1}"><span class="vp__play"></span><span class="vp__progreso"></span></span>
+        <span class="vp__lado">${avatar}${lineas(3)}</span></div>`;
+    case 'instagram':
+      return `<div class="vp vp--instagram">
+        <span class="vp__perfil"><span class="vp__anillo">${avatar}</span>${lineas(2)}</span>
+        <span class="vp__mosaico">${[h1, h2, h3, h4, h5, h6].map((h) => `<i style="--h:${h}"></i>`).join('')}</span></div>`;
+    case 'tiktok':
+      return `<div class="vp vp--tiktok">
+        ${lineas(3)}<span class="vp__vertical" style="--h:${h1}"></span>
+        <span class="vp__acciones">${avatar}<i></i><i></i><i></i></span></div>`;
+    default:
+      return `<div class="vp vp--otra">${avatar}${lineas(3)}</div>`;
+  }
+}
+
+const tarjetaRed = (r) => `
+  <a class="red-card" href="${enlace(r.url)}" target="_blank" rel="noopener" style="--c:${color(r.color, '#444')}"
+     aria-label="${esc(r.nombre)}${r.tipo ? ` (${esc(r.tipo)})` : ''}: ${esc(r.usuario)}">
+    <div aria-hidden="true">${vistaPrevia(r)}</div>
+    <div class="red-card__cuerpo">
+      <div class="red-card__nombre">
+        <span class="red-card__icono" aria-hidden="true">${iconoRed(r)}</span>
+        <strong>${esc(r.nombre)}</strong>
+        <span class="red-card__flecha" aria-hidden="true">↗</span>
+      </div>
+      <small>${esc(r.usuario)}</small>
+      ${r.descripcion ? `<p>${esc(r.descripcion)}</p>` : ''}
+    </div>
+  </a>`;
+
 // ---------- vistas ----------
 const vistas = {
   sobreMi: () => {
@@ -80,24 +148,25 @@ const vistas = {
       )
       .join('')}</div>`,
 
-  redes: () =>
-    cabecera('📱', 'Encuéntrame en', 'Sígueme, escríbeme o mándame un meme') +
-    `<div class="redes">${lista(C.redes)
-      .map(
-        (r) => `
-      <a class="red" href="${enlace(r.url)}" target="_blank" rel="noopener" style="--c:${color(r.color, '#444')}">
-        <span class="red__icono" aria-hidden="true">${
-          r.icono ? `<img src="${esc(r.icono)}" alt="">` : esc(r.emoji || r.nombre?.[0] || '•')
-        }</span>
-        <span class="red__texto">
-          <strong>${esc(r.nombre)}${r.tipo ? ` <em class="red__tipo">${esc(r.tipo)}</em>` : ''}</strong>
-          <small>${esc(r.usuario)}</small>
-          ${r.descripcion ? `<span class="red__desc">${esc(r.descripcion)}</span>` : ''}
-        </span>
-        <span class="red__flecha" aria-hidden="true">↗</span>
-      </a>`,
-      )
-      .join('')}</div>`,
+  redes: () => {
+    // agrupa por "tipo" respetando el orden de contenido.js
+    const grupos = [];
+    for (const r of lista(C.redes)) {
+      const tipo = r.tipo || '';
+      const g = grupos.find((x) => x.tipo === tipo);
+      g ? g.redes.push(r) : grupos.push({ tipo, redes: [r] });
+    }
+    return (
+      cabecera('📱', 'Encuéntrame en', 'Sígueme, escríbeme o mándame un meme') +
+      grupos
+        .map(
+          (g) =>
+            (g.tipo && grupos.length > 1 ? `<h3 class="m-sub">${esc(g.tipo)}</h3>` : '') +
+            `<div class="redes">${g.redes.map(tarjetaRed).join('')}</div>`,
+        )
+        .join('')
+    );
+  },
 
   musica: () => {
     const m = C.musica || {};

@@ -104,17 +104,55 @@ export const contenido = {
   ],
 
   // 📱 Teléfono en el trípode (las primeras 7 salen en su pantalla)
-  // icono: imagen en assets/redes (si no hay, se usa "emoji").
-  // tipo: etiqueta opcional, por ejemplo 'Técnico' o 'Personal'.
-  // descripcion: una frase opcional sobre lo que publicas ahí.
+  // tipo:        agrupa las tarjetas (Profesional, Técnico, Personal…)
+  // descripcion: una frase corta sobre lo que publicas ahí
+  // icono:       ícono de la red en assets/redes (si no hay, se usa "emoji")
+  // avatar:      foto redonda que sale en la vista previa (si no hay, sale el ícono)
+  // preview:     opcional, una captura de tu perfil (ej. 'assets/redes/preview-github.jpg')
+  //              reemplaza el dibujo de la vista previa
   redes: [
-    { nombre: 'GitHub', usuario: '@GersonD12', url: 'https://github.com/GersonD12', icono: 'assets/redes/github.svg', emoji: '🐙', color: '#30363d', descripcion: '' },
-    { nombre: 'LinkedIn', usuario: 'Gerson Pérez Menchú', url: 'https://www.linkedin.com/in/gerson-p%C3%A9rez-mench%C3%BA-290188347/', icono: 'assets/redes/linkedin.svg', emoji: 'in', color: '#0a66c2', descripcion: '' },
-    { nombre: 'YouTube', tipo: 'Técnico', usuario: '@dreamlab7-7', url: 'https://www.youtube.com/@dreamlab7-7', icono: 'assets/redes/youtube.svg', emoji: '▶️', color: '#e62117', descripcion: '' },
-    { nombre: 'Instagram', tipo: 'Técnico', usuario: '@dream_labgt', url: 'https://www.instagram.com/dream_labgt/', icono: 'assets/redes/instagram.svg', emoji: '📸', color: '#d6249f', descripcion: '' },
-    { nombre: 'TikTok', usuario: '@dreamlab77', url: 'https://www.tiktok.com/@dreamlab77', icono: 'assets/redes/tiktok.svg', emoji: '🎵', color: '#ee1d52', descripcion: '' },
-    { nombre: 'YouTube', tipo: 'Personal', usuario: '@gersonp.m9474', url: 'https://www.youtube.com/@gersonp.m9474', icono: 'assets/redes/youtube.svg', emoji: '▶️', color: '#e62117', descripcion: '' },
-    { nombre: 'Instagram', tipo: 'Personal', usuario: '@davidhttps200', url: 'https://www.instagram.com/davidhttps200/', icono: 'assets/redes/instagram.svg', emoji: '📸', color: '#d6249f', descripcion: '' },
+    {
+      nombre: 'GitHub', tipo: 'Profesional', usuario: '@GersonD12',
+      url: 'https://github.com/GersonD12',
+      descripcion: 'Mi código: apps en Flutter, experimentos y proyectos personales.',
+      icono: 'assets/redes/github.svg', avatar: 'assets/perfil.jpg', emoji: '🐙', color: '#30363d',
+    },
+    {
+      nombre: 'LinkedIn', tipo: 'Profesional', usuario: 'Gerson Pérez Menchú',
+      url: 'https://www.linkedin.com/in/gerson-p%C3%A9rez-mench%C3%BA-290188347/',
+      descripcion: 'Mi perfil profesional: experiencia, estudios y proyectos.',
+      icono: 'assets/redes/linkedin.svg', avatar: 'assets/perfil.jpg', emoji: 'in', color: '#0a66c2',
+    },
+    {
+      nombre: 'YouTube', tipo: 'Técnico', usuario: '@dreamlab7-7',
+      url: 'https://www.youtube.com/@dreamlab7-7',
+      descripcion: 'Videos técnicos: programación, tecnología y lo que voy aprendiendo.',
+      icono: 'assets/redes/youtube.svg', emoji: '▶️', color: '#e62117',
+    },
+    {
+      nombre: 'Instagram', tipo: 'Técnico', usuario: '@dream_labgt',
+      url: 'https://www.instagram.com/dream_labgt/',
+      descripcion: 'Tecnología en formato corto: tips y avances de mis proyectos.',
+      icono: 'assets/redes/instagram.svg', emoji: '📸', color: '#d6249f',
+    },
+    {
+      nombre: 'TikTok', tipo: 'Técnico', usuario: '@dreamlab77',
+      url: 'https://www.tiktok.com/@dreamlab77',
+      descripcion: 'Clips rápidos de tecnología y programación.',
+      icono: 'assets/redes/tiktok.svg', emoji: '🎵', color: '#ee1d52',
+    },
+    {
+      nombre: 'YouTube', tipo: 'Personal', usuario: '@gersonp.m9474',
+      url: 'https://www.youtube.com/@gersonp.m9474',
+      descripcion: 'Mi canal personal: lo que me gusta fuera del código.',
+      icono: 'assets/redes/youtube.svg', avatar: 'assets/perfil.jpg', emoji: '▶️', color: '#e62117',
+    },
+    {
+      nombre: 'Instagram', tipo: 'Personal', usuario: '@davidhttps200',
+      url: 'https://www.instagram.com/davidhttps200/',
+      descripcion: 'Mi día a día: fotos y momentos fuera de la pantalla.',
+      icono: 'assets/redes/instagram.svg', avatar: 'assets/perfil.jpg', emoji: '📸', color: '#d6249f',
+    },
   ],
 
   // 🎧 Audífonos
