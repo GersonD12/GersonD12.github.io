@@ -49,11 +49,11 @@ export const contenido = {
       'de carga e interfaces de aplicaciones de gestión. Conocimientos en arquitectura limpia, Scrum, Kanban y configuración de flujos de ' +
       'desarrollo asistidos por inteligencia artificial. Creador de Calet, red social móvil publicada con 800 usuarios registrados.',
     competencias: {
-      'Tecnologías principales': 'Flutter, Dart, JavaScript, Node.js, React, Python y C#',
-      'Bases de datos y cloud': 'PostgreSQL, Azure SQL Database, SQL Server, MySQL, MongoDB, Firebase y Azure (1 año)',
+      'Tecnologías principales': 'Flutter, Dart, JavaScript, Node.js, NestJS, React, Next.js, Python y C#',
+      'Bases de datos y cloud': 'PostgreSQL, Azure SQL Database, SQL Server, MySQL, MongoDB, Firebase, DigitalOcean y Azure (1 año)',
       'Firebase': 'Cloud Firestore, Authentication, Storage y Cloud Functions',
-      'Herramientas': 'Visual Studio Code, Cursor, Claude y Codex',
-      'Prácticas': 'Git, arquitectura limpia, optimización móvil, Scrum, Kanban y desarrollo asistido por IA',
+      'Herramientas': 'Visual Studio Code, Cursor, Claude, Claude Code y Codex',
+      'Prácticas': 'Git, arquitectura limpia, optimización móvil, Scrum, Kanban, PRDs, gestión por hitos y desarrollo asistido por IA',
       'Idiomas': 'Español nativo e inglés A1 básico',
     },
   },
@@ -80,6 +80,38 @@ export const contenido = {
 
   // 💼 Experiencia laboral: se muestra en "Mi trayectoria" (segundo monitor)
   experiencia: [
+    {
+      id: 'gran-karmel',
+      puesto: 'Project Manager',
+      lugar: 'Centro de Convenciones Gran Karmel',
+      resumen: 'Software administrativo a la medida para el centro de convenciones más grande del occidente de Guatemala.',
+      tecnologias: ['Next.js', 'NestJS', 'DigitalOcean', 'GitHub', 'Claude Code', 'Kanban', 'PRDs'],
+      aprendizaje:
+        'Con mis amigos conseguimos un contrato para desarrollar el software administrativo del Centro de Convenciones ' +
+        'Gran Karmel, y en este proyecto soy el PM: dirijo al equipo, delego las tareas, cuido que los requerimientos estén ' +
+        'al día y coordino cómo usamos la inteligencia artificial. Motivé al equipo a trabajar con agentes de IA.\n\n' +
+        'Aquí apliqué lo que aprendí guiando a mi compañero en Calet. Con la IA, las tareas ya no son como antes: son más ' +
+        'conceptuales, apegadas a los requerimientos y con límites claros según lo que se quiere conseguir, en lugar de ' +
+        'instrucciones tan específicas.\n\n' +
+        'Somos 5 personas, y aprendí a valorar las fortalezas de cada uno. Al delegar, intento aprovecharlas: no hay un ' +
+        'estándar que sirva para todos y a veces hay que ajustar cosas, pero al final se trata de sacar la mejor versión ' +
+        'de cada uno.\n\n' +
+        'Estoy aprendiendo que la IA acelera mucho el proceso, pero lo más importante sigue siendo entender lo que el ' +
+        'negocio necesita y que el sistema le dé una buena experiencia al usuario. No me preocupo solo por cumplir el ' +
+        'contrato: a veces, en la toma de requerimientos se olvidan cosas, y si no representan una gran carga, las hacemos ' +
+        'aunque no estén en el contrato, para que al final el sistema de verdad le sirva a la empresa.',
+      cv: {
+        impacto: 3,
+        inicio: '2026-09',         // ≈ hace unos 3 meses; entrega prevista: febrero de 2027
+        fin: null,
+        logros: [
+          'Lidero como Project Manager a un equipo de 5 personas en el desarrollo de un software administrativo a la medida para el Centro de Convenciones Gran Karmel, el más grande del occidente de Guatemala.',
+          'Coordino al equipo: delego tareas, doy seguimiento a los requerimientos y defino cómo se integra la IA en el flujo de desarrollo.',
+          'Impulsé el uso de agentes de IA (Claude Code) en el equipo para acelerar el desarrollo sin perder de vista lo que el negocio necesita.',
+          'Organizo el trabajo por hitos con Kanban y PRDs; el sistema se construye con Next.js, NestJS y DigitalOcean.',
+        ],
+      },
+    },
     {
       id: 'cooperativa-salcaja',
       puesto: 'Desarrollador Junior',
@@ -198,7 +230,7 @@ export const contenido = {
         'y un dashboard de administración en Next.js para dar seguimiento, moderar y banear usuarios, atender soporte y preguntas, y cuidar la seguridad.',
       tecnologias: ['Flutter', 'Dart', 'Firebase', 'Cloud Functions', 'Notificaciones push', 'Next.js', 'Arquitectura limpia'],
       // Agrega aquí los datos que quieras, con el nombre que quieras:
-      datos: { 'Lanzamiento': 'Abril 2026', 'Usuarios': '800 registrados', 'Descargas': '1,000+ (Google Play)', 'Rol': 'Creador y dev principal', 'Plataformas': 'Android · iOS' },
+      datos: { 'Lanzamiento': 'Abril 2026', 'Usuarios': '800 registrados', 'Descargas': '1,000+ (Google Play)', 'Rol': 'Creador y dev principal', 'Equipo': 'Yo y un colaborador', 'Plataformas': 'Android · iOS' },
       capturas: [],                // ['assets/proyectos/calet-1.png', 'assets/proyectos/calet-2.png']
       enlaces: [
         { texto: 'calet.app', url: 'https://calet.app' },
@@ -216,6 +248,9 @@ export const contenido = {
         'Calet también fue donde aprendí a planificar: organizar el proyecto más allá de la arquitectura y trabajar con IA ' +
         'de forma ordenada, configurándola para que entienda mi idea y siga algo coherente. Ahí creé mi primer UI kit, con ' +
         'las formas y widgets de la app, para que todo tuviera coherencia y no se regara; algo que volví a aplicar en Biblia t.\n\n' +
+        'En Calet tampoco trabajo solo: yo hago cerca del 80 %, pero tengo un compañero que trabaja conmigo y está ' +
+        'aprendiendo. En la Cooperativa ya había trabajado en equipo, pero guiarlo a él me enseñó a delegar tareas y a dar ' +
+        'seguimiento al proceso con el ritmo mucho más rápido que trae la IA. Eso es lo que ahora aplico como PM en Gran Karmel.\n\n' +
         'Si empezara hoy, le pondría más ganas a la sección de clubes, o la haría más simple desde el inicio; era un experimento ' +
         'y no sabía si iba a funcionar. Lo que más me cambió fue aprender a tener paciencia y a estar cerca de las personas ' +
         'para las que construyo: convivir con ellas y estar presente cuando pasan las cosas es la mejor forma de entender lo que necesitan.',
@@ -231,6 +266,7 @@ export const contenido = {
           'Apliqué arquitectura limpia para separar responsabilidades y facilitar el mantenimiento y crecimiento del proyecto.',
           'Optimicé consultas, manejo de imágenes y rendimiento para mejorar la experiencia y los tiempos de carga en dispositivos móviles.',
           'Configuré reglas, contexto y flujos de trabajo para apoyar el desarrollo mediante herramientas de inteligencia artificial.',
+          'Guío a un colaborador en formación: delego tareas y doy seguimiento al proceso mientras desarrollo cerca del 80 % del producto.',
         ],
       },
     },
@@ -501,6 +537,7 @@ export const contenido = {
         { nombre: 'Next.js', desde: 2026, enUso: true, color: '#e6e6e6' },     // ≈ dashboards de Calet y Jolom
         { nombre: 'React', experiencia: '1 año', color: '#61dafb' },           // ≈ Cooperativa Salcajá
         { nombre: 'Node.js', desde: 2023, enUso: true, color: '#68a063' },     // dijiste 3 o 4 años: en todos tus backends
+        { nombre: 'NestJS', desde: 2026, enUso: true, color: '#e0234e' },      // ≈ Gran Karmel
       ],
     },
     {
@@ -517,13 +554,16 @@ export const contenido = {
     },
     {
       categoria: 'Cloud',
-      items: [{ nombre: 'Azure', experiencia: '1 año', color: '#0089d6' }],
+      items: [
+        { nombre: 'DigitalOcean', desde: 2026, enUso: true, color: '#0080ff' }, // ≈ Gran Karmel
+        { nombre: 'Azure', experiencia: '1 año', color: '#0089d6' },
+      ],
     },
     {
       categoria: 'Herramientas',
       items: [
-        { nombre: 'Git y GitHub', desde: 2023, enUso: true, color: '#f05032' },
-        { nombre: 'Claude', desde: 2024, enUso: true, color: '#d97757' },
+        { nombre: 'Git y GitHub', desde: 2023, enUso: true, color: '#f05032', alias: ['Git', 'GitHub'] },
+        { nombre: 'Claude', desde: 2024, enUso: true, color: '#d97757', alias: ['Claude Code'] },
         { nombre: 'Cursor', desde: 2024, enUso: true, color: '#9aa4b2' },
         { nombre: 'Codex', desde: 2025, enUso: true, color: '#10a37f' },
         { nombre: 'Unity', experiencia: '1 año', color: '#c8ccd2' },
