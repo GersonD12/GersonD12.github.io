@@ -524,6 +524,49 @@ export const contenido = {
     ],
   },
 
+  // 📚 Pila de libros: libros y películas que me gustaron, con mi reseña.
+  //   tipo: 'libro' o 'pelicula'. autor: quién lo escribió o quién la dirigió.
+  //   portada: imagen vertical (assets/peliculas/ o assets/libros/). Para agregar uno, copia un bloque.
+  librosPeliculas: [
+    {
+      tipo: 'libro', titulo: 'Reposo divino para la inquietud humana', autor: 'Samuele Bacchiocchi', anio: 1980,
+      portada: 'assets/libros/reposo-divino.jpg',
+      resena:
+        'Muestra que el ser humano necesita, sí o sí, un día de descanso, y que así fue planeado desde la creación. ' +
+        'Pero el verdadero descanso es más que físico: es un descanso integral. Es conectar con Dios, servir al prójimo ' +
+        'y despreocuparse de uno mismo, y así prepararse para la semana y tomar fuerzas.\n\n' +
+        'Es un día apartado por completo, alejado del trabajo y de todo lo que pueda distraer del verdadero centro: ' +
+        'estar con el Creador.\n\n' +
+        'El sábado tiene muchos simbolismos. Que Dios haya permitido que se siga guardando después de la creación demuestra ' +
+        'que, para Él, el ser humano sigue siendo algo hermoso a pesar de sus imperfecciones. Cuando Dios descansó fue porque ' +
+        'todo lo que había hecho era perfecto. Hoy ya no lo es, pero a través de la gracia de Jesús sí lo es.\n\n' +
+        'Y en una sociedad donde estamos más conectados que nunca, también hay más soledad que nunca: las redes sociales ' +
+        'nos alejan en lugar de acercarnos. Por eso el sábado es un día especial para acercarnos a las personas que nos rodean.',
+    },
+    {
+      tipo: 'pelicula', titulo: 'Los Diez Mandamientos', autor: 'Cecil B. DeMille', anio: 1956,
+      portada: 'assets/peliculas/los-diez-mandamientos.jpg',
+      resena:
+        'Me gusta su magnificencia. Es una película solemne que me hace pensar en lo grande que es Dios: ' +
+        'que es todopoderoso y que puede hacer muchas cosas.',
+    },
+    {
+      tipo: 'pelicula', titulo: 'La Pasión de Cristo', autor: 'Mel Gibson', anio: 2004,
+      portada: 'assets/peliculas/la-pasion-de-cristo.jpg',
+      resena:
+        'Muestra hasta dónde puede llegar la maldad del ser humano y todo lo que es capaz de ocasionar. ' +
+        'Y me recuerda que no depende tanto de lo que te pase, sino de cómo decides reaccionar.',
+    },
+    {
+      tipo: 'pelicula', titulo: 'Rocky', autor: 'John G. Avildsen', anio: 1976,
+      portada: 'assets/peliculas/rocky.jpg',
+      resena:
+        'Me motiva a perseguir mis sueños y a luchar por lo que quiero. Tal vez no consiga exactamente lo que busco, ' +
+        'pero haberlo intentado y llegar más lejos de lo que habría llegado sin intentarlo ya vale la pena.\n\n' +
+        'Y las canciones son tremendas: me encanta la música de toda la saga de Rocky.',
+    },
+  ],
+
   // ⌨️ Teclado: tecnologías que uso, agrupadas por categoría.
   //   desde: año en que empezaste a usarla; los años de experiencia se calculan solos.
   //   experiencia: texto fijo, para las que no tienen año de inicio.

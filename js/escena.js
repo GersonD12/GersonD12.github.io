@@ -223,7 +223,7 @@ export function construirEscena(scene, pantallas) {
   pon(caja(0.6, 0.45, 0.6, blanco, 0.15), -0.05, 4.4, -0.5, consola);
   registrar(consola, { seccion: 'juegos', etiqueta: '🎮 Mis juegos favoritos' });
 
-  // ---------- pila de libros (decoración) ----------
+  // ---------- pila de libros: abre Libros y películas ----------
   const libros = new THREE.Group();
   libros.position.set(-6.2, 0, 2.85);
   libros.rotation.y = 0.12;
@@ -248,7 +248,7 @@ export function construirEscena(scene, pantallas) {
     pon(libro, 0, altura, 0, libros);
     altura += h;
   }
-  scene.add(libros);
+  registrar(libros, { seccion: 'librosPeliculas', etiqueta: '📚 Libros y películas' });
 
   // ---------- control ----------
   const control = new THREE.Group();

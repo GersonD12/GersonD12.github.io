@@ -204,6 +204,64 @@ function reproducir() {
   video.hidden = false;
 }
 
+// ---------- libros y películas ----------
+const TIPOS_OBRA = { libro: { nombre: 'Libro', autor: 'Escrito por' }, pelicula: { nombre: 'Película', autor: 'Dirigida por' } };
+const tipoObra = (o) => TIPOS_OBRA[o.tipo] || TIPOS_OBRA.libro;
+
+// Ficha destacada: portada + datos arriba y mi reseña a todo lo ancho (las reseñas pueden ser largas)
+const minutosLectura = (t) => Math.round(String(t || '').split(/\s+/).length / 180);
+const fichaObra = (o) => `
+  <div class="obra__cabeza">
+    <div class="obra__portada">${o.portada ? `<img src="${esc(o.portada)}" alt="Portada de ${esc(o.titulo)}">` : ''}</div>
+    <div class="obra__info">
+      <small>${esc(tipoObra(o).nombre)}${o.anio ? ` · ${esc(o.anio)}` : ''}</small>
+      <strong>${esc(o.titulo)}</strong>
+      ${o.autor ? `<p>${esc(tipoObra(o).autor)} ${esc(o.autor)}</p>` : ''}
+    </div>
+  </div>
+  ${o.resena
+    ? `<h3 class="m-sub">Mi reseña${minutosLectura(o.resena) >= 1 ? ` <span>· ${minutosLectura(o.resena)} min de lectura</span>` : ''}</h3>
+       <blockquote class="resena" data-resena>${parrafos(o.resena)}</blockquote>`
+    : ''}`;
+
+// Si la reseña es larga se muestra el inicio y un botón para leerla completa
+function ajustarResena() {
+  const r = cuerpo.querySelector('[data-resena]');
+  if (!r) return;
+  r.classList.remove('resena--recortada', 'resena--abierta');
+  cuerpo.querySelector('[data-leer]')?.remove();
+  if (r.scrollHeight <= 230) return;
+  r.classList.add('resena--recortada');
+  r.insertAdjacentHTML('afterend', '<button class="leer-mas" type="button" data-leer aria-expanded="false">Leer reseña completa</button>');
+}
+
+function alternarResena(boton) {
+  const r = cuerpo.querySelector('[data-resena]');
+  const abierta = r.classList.toggle('resena--abierta');
+  boton.setAttribute('aria-expanded', String(abierta));
+  boton.textContent = abierta ? 'Mostrar menos' : 'Leer reseña completa';
+  if (!abierta) r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function elegirObra(i) {
+  const o = lista(C.librosPeliculas)[i];
+  const ficha = cuerpo.querySelector('[data-ficha]');
+  if (!o || !ficha) return;
+  ficha.innerHTML = fichaObra(o);
+  ajustarResena();
+  ficha.classList.remove('obra--entra');
+  void ficha.offsetWidth; // reinicia la animación
+  ficha.classList.add('obra--entra');
+  cuerpo.querySelectorAll('[data-obra]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.obra == i)));
+  // en celular la ficha queda arriba: se vuelve a ella
+  if (ficha.getBoundingClientRect().top < tarjeta.getBoundingClientRect().top) tarjeta.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filtrarObras(tipo) {
+  cuerpo.querySelectorAll('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === tipo)));
+  cuerpo.querySelectorAll('[data-obra]').forEach((b) => (b.hidden = tipo !== 'todos' && b.dataset.tipo !== tipo));
+}
+
 const vistas = {
   sobreMi: () => {
     const s = C.sobreMi || {};
@@ -233,6 +291,37 @@ const vistas = {
     (lista(C.experiencia).length ? `<h3 class="m-sub">Experiencia</h3><div class="lineas">${C.experiencia.map(entrada).join('')}</div>` : '') +
     (lista(C.formacion).length ? `<h3 class="m-sub">Formación</h3><div class="lineas">${C.formacion.map(entrada).join('')}</div>` : ''),
 
+
+  librosPeliculas: () => {
+    const obras = lista(C.librosPeliculas);
+    const tipos = [...new Set(obras.map((o) => (TIPOS_OBRA[o.tipo] ? o.tipo : 'libro')))];
+    return `
+      <header class="musica__cabeza">
+        <h2 id="modal-titulo">Libros y películas</h2>
+        <p>Los que me gustaron y lo que me dejaron</p>
+      </header>
+      ${obras.length ? `<div class="obra obra--entra" data-ficha>${fichaObra(obras[0])}</div>` : ''}
+      ${obras.length > 1
+        ? `<div class="obras__cabeza">
+            <h3 class="m-sub">Toca una portada</h3>
+            ${tipos.length > 1
+              ? `<div class="filtros">${[['todos', 'Todos'], ['libro', 'Libros'], ['pelicula', 'Películas']]
+                  .map(([t, n]) => `<button type="button" data-filtro="${t}" aria-pressed="${t === 'todos'}">${n}</button>`)
+                  .join('')}</div>`
+              : ''}
+          </div>
+          <div class="obras">${obras
+            .map(
+              (o, i) => `
+            <button class="obras__item" type="button" data-obra="${i}" data-tipo="${esc(TIPOS_OBRA[o.tipo] ? o.tipo : 'libro')}" aria-pressed="${i === 0}">
+              ${o.portada ? `<img src="${esc(o.portada)}" alt="" loading="lazy">` : '<span class="obras__vacia"></span>'}
+              <strong>${esc(o.titulo)}</strong>
+              <small>${esc(tipoObra(o).nombre)}${o.anio ? ` · ${esc(o.anio)}` : ''}</small>
+            </button>`,
+            )
+            .join('')}</div>`
+        : ''}`;
+  },
 
   juegos: () =>
     cabecera('🎮', 'Mis juegos favoritos', 'Lo que juego cuando cierro el editor') +
@@ -377,6 +466,7 @@ function abrir(html) {
   // si la foto no existe, se quita y quedan las iniciales
   cuerpo.querySelectorAll('img[data-respaldo]').forEach((img) => img.addEventListener('error', () => img.remove()));
   modal.hidden = false;
+  ajustarResena(); // (solo hace algo en Libros y películas)
   tarjeta.scrollTop = 0;
   modal.querySelector('.modal__cerrar').focus({ preventScroll: true });
 }
@@ -410,6 +500,12 @@ modal.addEventListener('click', (e) => {
   // botones que llevan a otra sección (p. ej. "Ver mi trayectoria"): main.js decide si acerca la cámara
   const seccion = e.target.closest('[data-abrir]');
   if (seccion) return document.dispatchEvent(new CustomEvent('ir-a-seccion', { detail: seccion.dataset.abrir }));
+  const leer = e.target.closest('[data-leer]');
+  if (leer) return alternarResena(leer);
+  const obra = e.target.closest('[data-obra]');
+  if (obra) return elegirObra(Number(obra.dataset.obra));
+  const filtro = e.target.closest('[data-filtro]');
+  if (filtro) return filtrarObras(filtro.dataset.filtro);
   const cancion = e.target.closest('[data-cancion]');
   if (cancion) return elegirCancion(Number(cancion.dataset.cancion));
   if (e.target.closest('[data-reproducir]')) return reproducir();
