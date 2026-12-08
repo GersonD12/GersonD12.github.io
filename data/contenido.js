@@ -5,10 +5,22 @@
 // Imágenes: guárdalas dentro de la carpeta /assets y escribe la ruta, por ejemplo
 // "assets/foto.jpg" o "assets/proyectos/mi-app.png".
 // Colores: usa formato hexadecimal, por ejemplo "#40c4ff".
+//
+// 📄 Bloques "cv": metadatos que NO se ven en la página; marcan qué tan importante
+//   es cada cosa para tu currículum.
+//   impacto: 3 = alto, 2 = medio, 1 = bajo (lo decides tú).
+//   inicio / fin: 'AAAA-MM' (o 'AAAA'). fin: null = sigue activo.
+//                 "Reciente" se calcula solo: activo o terminado hace menos de 2 años.
+//                 Si faltan las dos fechas, no cuenta como reciente hasta que las completes.
+//   logros: viñetas cortas, con números si los hay, listas para el CV.
+// 💭 aprendizaje: lo que aprendiste con ese proyecto o experiencia, en primera persona.
+//   Se muestra en el portafolio como "Lo que aprendí", antes de la historia
+//   (si lo dejas en '', no aparece).
+// Las reglas para armar el CV están en cv/FORMATO.md.
 
 export const contenido = {
   nombre: 'Gerson Pérez Menchú',
-  titulo: 'Flutter developer · hago apps',
+  titulo: 'Desarrollador de software · Flutter y web',
   estado: 'Abierto a nuevos proyectos', // pon '' para ocultarlo
 
   // Tu foto es el FONDO DE PANTALLA del monitor (horizontal se ve mejor, ~1600x900).
@@ -19,12 +31,41 @@ export const contenido = {
   // Las apps van a la derecha y tu nombre abajo a la izquierda; mueve esto si te tapan la cara.
   fondoEnfoque: { x: 0.5, y: 0.1 },
 
+  // 📄 Datos generales del CV (no se muestran en el portafolio).
+  // Sin teléfono ni datos sensibles: este repositorio es público.
+  cv: {
+    titular: 'Desarrollador de software | Flutter · Node.js · React · Firebase',
+    ubicacion: 'Totonicapán, Guatemala',
+    correo: 'gersonperez715@gmail.com',
+    enlaces: [
+      { texto: 'LinkedIn', url: 'https://www.linkedin.com/in/gerson-p-m-290188347/' },
+      { texto: 'GitHub', url: 'https://github.com/GersonD12' },
+      { texto: 'Calet en Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.calet' },
+      { texto: 'DreamLab en TikTok', url: 'https://www.tiktok.com/@dreamlab77' },
+    ],
+    perfil:
+      'Ingeniero en Sistemas con más de un año de experiencia profesional desarrollando y optimizando soluciones web y móviles. ' +
+      'Experiencia con Flutter, Node.js, React, Firebase, PostgreSQL, Azure SQL Database y Python; optimización de consultas, tiempos ' +
+      'de carga e interfaces de aplicaciones de gestión. Conocimientos en arquitectura limpia, Scrum, Kanban y configuración de flujos de ' +
+      'desarrollo asistidos por inteligencia artificial. Creador de Calet, red social móvil publicada con 800 usuarios registrados.',
+    competencias: {
+      'Tecnologías principales': 'Flutter, Dart, JavaScript, Node.js, React, Python y C#',
+      'Bases de datos y cloud': 'PostgreSQL, Azure SQL Database, SQL Server, MySQL, MongoDB y Firebase',
+      'Firebase': 'Cloud Firestore, Authentication, Storage y Cloud Functions',
+      'Herramientas': 'Visual Studio Code, Cursor, Claude y Codex',
+      'Prácticas': 'Git, arquitectura limpia, optimización móvil, Scrum, Kanban y desarrollo asistido por IA',
+      'Idiomas': 'Español nativo e inglés A1 básico',
+    },
+  },
+
   // 👋 Se abre al tocar tu nombre en el monitor
   sobreMi: {
     bio:
-      'Cuéntale a la gente quién eres en 2 o 3 frases: de dónde eres, qué te emociona construir y cómo llegaste a programar.\n\n' +
-      'Un segundo párrafo puede hablar de lo que buscas ahora o de algo que te haga único.',
-    datos: { 'De': 'Ciudad, País', 'Hago': 'Apps móviles', 'Café al día': '☕☕☕' },
+      'Soy Ingeniero en Sistemas de Totonicapán, Guatemala. Desarrollo apps móviles y web con Flutter, Node.js, React y Firebase, ' +
+      'y me gusta que lo que construyo cargue rápido y se sienta bien al usarlo.\n\n' +
+      'Creé Calet, una red social móvil publicada en Google Play que ya tiene 800 usuarios registrados. ' +
+      'Trabajo con arquitectura limpia, Scrum y flujos de desarrollo asistidos por inteligencia artificial.',
+    datos: { 'De': 'Totonicapán, Guatemala', 'Estudié': 'Ing. en Sistemas', 'Hago': 'Apps móviles y web' },
     ahora: {
       'Aprendiendo': 'Animaciones 3D en la web',
       'Escuchando': 'Tu canción del momento',
@@ -32,66 +73,331 @@ export const contenido = {
     },
     gustos: ['Videojuegos', 'Música', 'Café', 'Tecnología'],
     enlaces: [
-      { texto: 'Escríbeme', url: 'mailto:tu@correo.com' },
+      { texto: 'Escríbeme', url: 'mailto:gersonperez715@gmail.com' },
       // { texto: 'Descargar CV', url: 'assets/cv.pdf' },
     ],
   },
 
+  // 💼 Experiencia laboral: se muestra en "Mi trayectoria" (segundo monitor)
+  experiencia: [
+    {
+      id: 'cooperativa-salcaja',
+      puesto: 'Desarrollador Junior',
+      lugar: 'Cooperativa Salcajá',
+      resumen: 'Soluciones web y móviles para gestiones internas y de clientes.',
+      tecnologias: ['Node.js', 'React', 'Flutter', 'Firebase', 'Python', 'PostgreSQL', 'Azure SQL Database'],
+      aprendizaje:
+        'En la Cooperativa pasé de la universidad a un trabajo con tiempos de entrega y roles definidos. En la universidad ' +
+        'ya había intentado organizar roles y manejar los proyectos con GitHub, y funcionó, pero aquí todo era más formal. ' +
+        'Aprendí a trabajar a un ritmo, también cuando los proyectos se aceleraban.\n\n' +
+        'Descubrí que programar no es lo más difícil: lo difícil es entender el requerimiento. Si estuviera claro desde el ' +
+        'inicio, uno solo se pondría a programar, pero hay que entender a la persona y acompañarla en el proceso. Cuando la ' +
+        'empresa adoptó la inteligencia artificial lo confirmé: con IA, tener claros los requerimientos y acompañarla bien ' +
+        'es todavía más importante.\n\n' +
+        'Trabajando con otros desarrolladores aprendí que uno siempre puede aportar y siempre puede aprender. Las reuniones ' +
+        'a veces eran aburridas, pero entendí que son muy necesarias. Aquí también tuve mi primer acercamiento a las bases ' +
+        'de datos no relacionales: venía de las relacionales y me tomé como reto entender cómo funcionan las colecciones y ' +
+        'los nodos, para optimizar recursos, mejorar consultas y reforzar la seguridad.\n\n' +
+        'Con los usuarios aprendí que siempre se van a confundir, aunque las cosas parezcan claras, así que mientras más ' +
+        'claras mejor: con el color, la forma o una animación. También vi la importancia de controlar las versiones y de la ' +
+        'arquitectura limpia. Moverme entre tantas tecnologías me encantó: cada una tiene sus peculiaridades y está hecha ' +
+        'para casos diferentes, y la IA me ayudó a aprender más rápido.\n\n' +
+        'También fue mi primer acercamiento a tecnologías como el reconocimiento facial y la validación de credenciales y ' +
+        'del DPI. Ahí se me abrieron los ojos: todo es posible si hay un buen equipo y presupuesto. Los retos técnicos se ' +
+        'van superando, todo se aprende y todo se puede hacer. Le perdí el miedo a aprender cosas nuevas; ya no pienso que ' +
+        'una tecnología me va a tomar demasiado tiempo. La que necesite, para lo que la necesite, la aprendo y la uso, sin ' +
+        'tanto misticismo.\n\n' +
+        'Lo que más me llevé fue la alegría de ver a personas usando lo que hice, y las ganas de que más gente use mis ' +
+        'productos. También me confirmó que las aplicaciones móviles son una parte muy importante de todo esto.',
+      cv: {
+        impacto: 3,
+        inicio: '2025-04',
+        fin: '2026-05',
+        logros: [
+          'Desarrollé y mantuve soluciones web y móviles para registrar, consultar y dar seguimiento a gestiones internas y relacionadas con clientes.',
+          'Mejoré interfaces y experiencia de usuario en aplicaciones de gestión utilizadas en procesos operativos.',
+          'Optimicé estructuras y consultas de bases de datos para obtener mejores tiempos de respuesta y reducir tiempos de carga.',
+          'Implementé funcionalidades con Node.js, React, Flutter, Firebase, Python, PostgreSQL y Azure SQL Database.',
+          'Participé en análisis, desarrollo, pruebas, corrección y mejora continua dentro de equipos de trabajo con Scrum.',
+        ],
+      },
+    },
+    {
+      id: 'smash-innovation',
+      puesto: 'Piloto',
+      lugar: 'Smash Innovation',
+      resumen: 'Prototipos tecnológicos con la Red Nacional de Grupos Gestores, la Unión Europea y estudiantes de la Universidad de Chile.',
+      aprendizaje:
+        'Smash Innovation fue un programa de la universidad, y lo tomé porque vi la oportunidad de aprender con negocios ' +
+        'reales. Trabajamos con emprendedores de Quetzaltenango, junto a estudiantes de la Universidad de Chile.\n\n' +
+        'Diseñamos un prototipo para una empresa que hace zapatos, para que pudiera llevar mejor su proceso. No era ' +
+        'funcional y no llegó más lejos, porque el tiempo era corto y el objetivo del programa era otro: ayudar a los ' +
+        'negocios a dirigir sus estrategias y aprender de sus errores. Nuestro aporte fue mostrarles que necesitaban una ' +
+        'herramienta así, para que en el futuro pudieran contratar a alguien que la construyera.\n\n' +
+        'Lo que más me dejó fue conocer otras culturas y ver que hay muchas más formas de pensar que las de aquí. Una idea, ' +
+        'aunque sea muy pequeña, tal vez no funcione en un lugar, pero puede funcionar muy bien en otra parte del mundo.',
+      cv: {
+        impacto: 2,
+        inicio: '2024-01',
+        fin: '2024-03',
+        logros: [
+          'Desarrollo de prototipos tecnológicos junto a la Red Nacional de Grupos Gestores, la Unión Europea y estudiantes de la Universidad de Chile.',
+          'Diseñé junto a mi equipo el prototipo de una herramienta para gestionar el proceso de producción de una empresa de calzado de Quetzaltenango.',
+        ],
+      },
+    },
+  ],
+
+  // 🎓 Formación: se muestra en "Mi trayectoria" (segundo monitor)
+  formacion: [
+    {
+      id: 'umes-sistemas',
+      titulo: 'Ingeniería en Sistemas, Informática y Ciencias de la Computación',
+      corto: 'Ing. en Sistemas · UMES',   // versión corta para la pantalla del monitor
+      lugar: 'Universidad Mesoamericana, Quetzaltenango',
+      aprendizaje:
+        'Mi primer acercamiento a la programación fue en el bachillerato. Al principio no era tan bueno, pero con el tiempo ' +
+        'y los ejercicios me di cuenta de que me gustaba. Fui a las Olimpiadas de Programación Avanzada de la universidad, ' +
+        'quedé en segundo lugar, y ahí dije: esta es mi carrera.\n\n' +
+        'Me preparé gracias a mis profesores, que me motivaron a estudiar, y a un ambiente de compañeros muy competitivos. ' +
+        'Lo más difícil fue ganarle a mis propios pensamientos: al ver a tantas personas que decían ser muy buenas, aprendí ' +
+        'a enfocarme en lo mío, a ser muy bueno en lo que creo y a no fijarme en los demás. Al final, el puesto no era lo ' +
+        'que más importaba; lo importante fue llegar lejos.\n\n' +
+        'En la carrera, lo más difícil fue llevar los cursos que no me gustaban y convivir con catedráticos de los que ' +
+        'esperaba aprender algo y al final no fue así. La universidad tampoco se centra en el proceso de aprender ' +
+        'tecnologías nuevas; eso lo tuve que aprender por mi cuenta.\n\n' +
+        'Lo que me llevo es que lo técnico importa mucho, pero también lo que no tiene que ver con programación. Las cosas ' +
+        'que a veces parecen aburridas son las que, con el tiempo, más valor van tomando.',
+      cv: {
+        impacto: 2,
+        inicio: '2020',
+        fin: '2024',
+        logros: ['Becario y segundo lugar en las Olimpiadas de Programación Avanzada de la universidad.'],
+      },
+    },
+  ],
+
   // 🖥️ Monitor principal: cada proyecto es un ícono. Al tocarlo se abre su ficha.
   proyectos: [
     {
-      id: 'proyecto-1',
-      nombre: 'Proyecto 1',
-      emoji: '🚀',                 // se usa si no pones "icono"
-      icono: '',                   // opcional: 'assets/proyectos/proyecto-1.png'
+      id: 'calet',
+      nombre: 'Calet',
+      emoji: '💬',                 // se usa si no pones "icono"
+      icono: 'assets/proyectos/calet.webp',
       color: '#5b8cff',
-      resumen: 'Una frase que explique qué hace y para quién es.',
+      resumen: 'Red social para clubes de Conquistadores y Guías Mayores. 800 usuarios y más de 1,000 descargas.',
       descripcion:
-        'Cuenta la historia: qué problema resolvía, qué hiciste tú y qué aprendiste.\n\n' +
-        'Puedes escribir varios párrafos separándolos con una línea en blanco.',
-      tecnologias: ['Flutter', 'Dart', 'Firebase'],
+        'Calet es una red social para clubes de Conquistadores y Guías Mayores de la Iglesia Adventista. ' +
+        'Conecta a jóvenes de su club, de su país y de otras partes del mundo. La diseñé y desarrollé de principio a fin ' +
+        'con Flutter y Firebase. Salió el 1 de abril de 2026 y ya tiene 800 usuarios registrados y más de 1,000 descargas en Google Play.\n\n' +
+        'Tiene clubes y comunidades con publicaciones, perfiles con fotos, un sistema de tarjetas para conectar cuando el ' +
+        'interés es mutuo, chat privado, códigos QR para conectar en campamentos y congresos, y notificaciones en tiempo real. ' +
+        'Implementé la autenticación, los datos, las imágenes y el backend con Authentication, Firestore, Storage y Cloud ' +
+        'Functions, con arquitectura limpia para que el proyecto pueda crecer.\n\n' +
+        'También hice su landing page (calet.app), con enlaces que abren perfiles, actividades y publicaciones directo en la app, ' +
+        'y un dashboard de administración en Next.js para dar seguimiento, moderar y banear usuarios, atender soporte y preguntas, y cuidar la seguridad.',
+      tecnologias: ['Flutter', 'Dart', 'Firebase', 'Cloud Functions', 'Notificaciones push', 'Next.js', 'Arquitectura limpia'],
       // Agrega aquí los datos que quieras, con el nombre que quieras:
-      datos: { 'Año': '2025', 'Rol': 'Desarrollo completo', 'Plataformas': 'Android · iOS' },
-      capturas: [],                // ['assets/proyectos/p1-1.png', 'assets/proyectos/p1-2.png']
+      datos: { 'Lanzamiento': 'Abril 2026', 'Usuarios': '800 registrados', 'Descargas': '1,000+ (Google Play)', 'Rol': 'Creador y dev principal', 'Plataformas': 'Android · iOS' },
+      capturas: [],                // ['assets/proyectos/calet-1.png', 'assets/proyectos/calet-2.png']
       enlaces: [
-        { texto: 'Ver código', url: 'https://github.com/' },
+        { texto: 'calet.app', url: 'https://calet.app' },
+        { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.calet' },
+        { texto: 'App Store', url: 'https://apps.apple.com/app/calet/id6761416439' },
       ],
+      aprendizaje:
+        'Lo más difícil no fue programar: fue perder el miedo a publicar. El papeleo de las tiendas, las esperas y los rechazos ' +
+        'por documentos me frustraron, pero entendí que eran parte del camino para que Calet llegara a Android y a iOS. ' +
+        'Lo saqué adelante con paciencia y enfoque, haciendo también lo que no me gustaba hacer. Y descubrí que no era tan ' +
+        'complicado: cuando uno no ve el horizonte claro, todo parece más difícil de lo que es.\n\n' +
+        'Con usuarios reales aprendí que no siempre reaccionan como uno espera y que hay que estar pendiente de lo que pasa. ' +
+        'Las actualizaciones no les llegan a todos al mismo tiempo: aunque deje listas las actualizaciones forzadas, siempre ' +
+        'hay quien sigue con la versión anterior, así que cada cambio tiene que convivir con lo que ya existe.\n\n' +
+        'Calet también fue donde aprendí a planificar: organizar el proyecto más allá de la arquitectura y trabajar con IA ' +
+        'de forma ordenada, configurándola para que entienda mi idea y siga algo coherente. Ahí creé mi primer UI kit, con ' +
+        'las formas y widgets de la app, para que todo tuviera coherencia y no se regara; algo que volví a aplicar en Biblia t.\n\n' +
+        'Si empezara hoy, le pondría más ganas a la sección de clubes, o la haría más simple desde el inicio; era un experimento ' +
+        'y no sabía si iba a funcionar. Lo que más me cambió fue aprender a tener paciencia y a estar cerca de las personas ' +
+        'para las que construyo: convivir con ellas y estar presente cuando pasan las cosas es la mejor forma de entender lo que necesitan.',
+      cv: {
+        impacto: 3,
+        inicio: '2026-04',
+        fin: null,
+        rol: 'Creador y desarrollador principal',
+        logros: [
+          'Diseñé y desarrollé una red social móvil con Flutter y Firebase para Android e iOS, publicada el 1 de abril de 2026, con 800 usuarios registrados y más de 1,000 descargas en Google Play.',
+          'Construí un dashboard de administración en Next.js para seguimiento, moderación y baneo de usuarios, soporte, preguntas frecuentes y seguridad, y una landing page con enlaces que abren el contenido directo en la app.',
+          'Implementé autenticación, estructura y consultas de datos, almacenamiento de imágenes y lógica de backend con Authentication, Firestore, Storage y Cloud Functions.',
+          'Apliqué arquitectura limpia para separar responsabilidades y facilitar el mantenimiento y crecimiento del proyecto.',
+          'Optimicé consultas, manejo de imágenes y rendimiento para mejorar la experiencia y los tiempos de carga en dispositivos móviles.',
+          'Configuré reglas, contexto y flujos de trabajo para apoyar el desarrollo mediante herramientas de inteligencia artificial.',
+        ],
+      },
     },
     {
-      id: 'proyecto-2',
-      nombre: 'Proyecto 2',
-      emoji: '🛒',
-      color: '#ff7a59',
-      resumen: 'Resumen corto del proyecto 2.',
-      descripcion: 'Descripción más larga del proyecto 2.',
-      tecnologias: ['Flutter', 'REST API'],
-      datos: { 'Año': '2024', 'Estado': 'En la tienda' },
-      enlaces: [],
-    },
-    {
-      id: 'proyecto-3',
-      nombre: 'Proyecto 3',
-      emoji: '📊',
-      color: '#2ecc9a',
-      resumen: 'Resumen corto del proyecto 3.',
-      tecnologias: ['Flutter', 'Supabase'],
-      datos: { 'Año': '2024' },
-    },
-    {
-      id: 'proyecto-4',
-      nombre: 'Proyecto 4',
-      emoji: '🎯',
+      id: 'jolom',
+      nombre: 'Jolom',
+      emoji: '✂️',
+      icono: 'assets/proyectos/jolom.webp',
       color: '#b06bff',
-      resumen: 'Resumen corto del proyecto 4.',
-      tecnologias: ['Dart'],
+      resumen: 'Reserva citas en barberías, peluquerías y salones de Guatemala.',
+      descripcion:
+        'Jolom conecta a clientes con barberías, peluquerías y salones de Guatemala. Los clientes exploran negocios con sus servicios, precios en quetzales, ' +
+        'horarios, fotos y ubicación, eligen un profesional y reservan su cita desde la app.\n\n' +
+        'Los negocios crean su perfil, publican servicios con precio y duración, configuran horarios, descansos y ausencias, ' +
+        'administran las citas desde un calendario, invitan profesionales a su equipo, ven estadísticas y comparten su ' +
+        'información con un código QR.\n\n' +
+        'Igual que Calet, tiene su landing page (jolom.app) y un dashboard de administración en Next.js para dar seguimiento, moderar y ' +
+        'banear usuarios, atender soporte y preguntas, y cuidar la seguridad. El backend corre en Firebase con Cloud Functions y notificaciones.',
+      tecnologias: ['Flutter', 'Dart', 'Firebase', 'Cloud Functions', 'Notificaciones push', 'Next.js'],
+      datos: { 'Lanzamiento': '2026', 'Categoría': 'Estilo de vida', 'País': 'Guatemala', 'Plataformas': 'Android · iOS', 'Estado': 'En producción' },
+      enlaces: [
+        { texto: 'jolom.app', url: 'https://jolom.app' },
+        { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.jolom' },
+        { texto: 'App Store', url: 'https://apps.apple.com/us/app/jolom/id6795984927' },
+      ],
+      aprendizaje:
+        'Jolom nació de un problema que yo mismo tenía: no saber si el barbero o estilista estaba disponible ese día. ' +
+        'Por el trabajo salía a cierta hora y los turnos ya estaban llenos, sin forma de apartar uno. Siempre me ha ' +
+        'gustado crear cosas, así que decidí resolverlo.\n\n' +
+        'Diseñar para dos tipos de usuario me enseñó a priorizar. Es el dilema del huevo y la gallina: ¿quién va primero? ' +
+        'Empecé por los dueños de los negocios, porque son ellos quienes motivan a sus clientes a instalar la app. Aprendí a ' +
+        'distinguir qué es lo más importante, enfocarme ahí e ir mejorando lo demás poco a poco.\n\n' +
+        'Lo que aprendí con Calet hizo todo más fácil: ya conocía el proceso de publicar y actualizar en las tiendas, sabía ' +
+        'que necesitaba un dashboard y cómo configurarlo, y administrar la base de datos ya no era tan complicado. También fui ' +
+        'a hablar con negocios reales, y lo conté en un video de mi canal de YouTube. Fue una experiencia muy bonita y algo ' +
+        'que considero necesario al crear un producto.\n\n' +
+        'Las pocas descargas me enseñaron que una idea en la mente puede sonar mucho mejor de lo que es al principio, y que ' +
+        'las cosas llevan su tiempo. Son como las semillas: crecen en lo oscuro y hay que cuidarlas poco a poco. No cambiaría ' +
+        'nada; aunque no fue el boom que esperaba, me gustó la experiencia.',
+      cv: {
+        impacto: 2,
+        inicio: '2026-09',         // ≈ lanzamiento aproximado (hace unos 3 meses); corrígelo si recuerdas la fecha
+        fin: null,                 // en producción
+        logros: [
+          'Desarrollé con Flutter una app de reservas para barberías y peluquerías, publicada en Google Play y App Store, con roles de cliente, negocio y profesional.',
+          'Implementé agenda con horarios, descansos y ausencias, gestión de citas en calendario, invitaciones de equipo, estadísticas y notificaciones.',
+          'Desarrollé el backend con Firebase y Cloud Functions, un dashboard de administración en Next.js (seguimiento, moderación, soporte y seguridad) y la landing page jolom.app.',
+        ],
+      },
     },
     {
-      id: 'proyecto-5',
-      nombre: 'Proyecto 5',
-      emoji: '💬',
-      color: '#ffc542',
-      resumen: 'Resumen corto del proyecto 5.',
-      tecnologias: ['Flutter'],
+      id: 'biblia-t',
+      nombre: 'Biblia t',
+      emoji: '📖',
+      icono: 'assets/proyectos/biblia-t.webp',
+      color: '#e0a458',
+      resumen: 'La Biblia sin conexión: lee, subraya y toma notas con calma, sin anuncios.',
+      descripcion:
+        'Biblia t es una Biblia hecha para leer con calma: funciona sin internet, no tiene anuncios ni rastreo y no necesita cuenta. ' +
+        'Trae la Reina-Valera 1909 en español, la World English Bible y la Bíblia Portuguesa Mundial, según el idioma de la app.\n\n' +
+        'Permite subrayar versículos completos o solo unas palabras en varios colores, escribir notas y organizarlas en colecciones, ' +
+        'y buscar palabras o frases exactas al instante. Tiene temas claros y oscuros, tamaño de letra ajustable y efecto de hoja al cambiar de capítulo.\n\n' +
+        'Es mi app más nueva. Funciona completa sin conexión, y con una compra dentro de la app las notas se guardan en la nube. ' +
+        'El backend está hecho con Firebase: Cloud Functions, autenticación, reglas de seguridad y monitoreo para saber si cada parte funciona. ' +
+        'La desarrollé con Claude como asistente de programación.',
+      tecnologias: ['Flutter', 'Dart', 'Firebase', 'Cloud Functions', 'Pagos in-app', 'Monitoreo', 'Claude'],
+      datos: { 'Lanzamiento': 'Dic 2026', 'Categoría': 'Libros y consulta', 'Idiomas': 'Español · Inglés · Portugués', 'Plataformas': 'Android · iOS', 'Estado': 'En producción' },
+      enlaces: [
+        { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.bibliat' },
+        // { texto: 'App Store', url: '' },   // ⚠️ falta el link
+      ],
+      aprendizaje:
+        'Hice Biblia t para mí. Creo en Dios y me gusta leer la Biblia, pero las apps que encontraba estaban llenas de ' +
+        'anuncios, me pedían crear una cuenta y tenían muchas cosas que me desconcentraban, cuando yo solo quería leer. ' +
+        'Por eso funciona sin conexión, sin cuenta y sin anuncios: quería que fuera simple. Quien quiera guardar sus notas ' +
+        'en la nube puede hacerlo con un pago simbólico, pero la app funciona completa sin eso. No espero que se haga viral.\n\n' +
+        'Con Calet y Jolom aprendí a programar con IA, y aquí lo apliqué todo: probar distintas herramientas y planes, ' +
+        'planificar y organizar el proyecto más allá de la arquitectura, y configurar la IA para que entienda mi idea, siga ' +
+        'algo coherente, no haga más de lo necesario y los tokens me alcancen. También armé desde el inicio un UI kit propio ' +
+        'con las formas y widgets de la app, algo que aprendí en Calet, para que todo tuviera coherencia y no se regara.\n\n' +
+        'Fue mi primera app con pagos. Pensé que configurar los cobros y la parte de los bancos iba a ser más difícil, y no ' +
+        'lo fue. Agregué monitoreo de errores por algo que viví en Calet: a veces los usuarios me decían que algo no ' +
+        'funcionaba y yo no lograba replicarlo. Ahora me entero cuando algo falla.\n\n' +
+        'Publicarla se sintió distinto: más fácil, más rápido, más automatizado y más tranquilo. Desde el primer día dejé ' +
+        'lista la ficha de Google Play y los idiomas, porque ya no le tengo miedo a publicar.',
+      cv: {
+        impacto: 2,
+        inicio: '2026-12',         // lanzada el 8 de diciembre de 2026
+        fin: null,                 // en producción
+        logros: [
+          'Desarrollé con Flutter una Biblia offline-first en 3 idiomas, publicada en Google Play y App Store, sin cuenta, anuncios ni rastreo.',
+          'Implementé subrayado por palabras o versículos, notas organizadas en colecciones y búsqueda exacta instantánea en toda la Biblia.',
+          'Construí un backend con Firebase y Cloud Functions con autenticación, pagos in-app para sincronizar notas en la nube, reglas de seguridad y monitoreo, con desarrollo asistido por IA (Claude).',
+        ],
+      },
+    },
+    {
+      id: 'meshop',
+      nombre: 'MeShop',
+      emoji: '🛒',
+      icono: 'assets/proyectos/meshop.webp',
+      color: '#ff7a59',
+      resumen: 'App Android de compraventa entre estudiantes universitarios.',
+      descripcion: 'Aplicación Android de compraventa universitaria desarrollada con Flutter y Supabase y publicada en Google Play.',
+      tecnologias: ['Flutter', 'Dart', 'Supabase'],
+      datos: { 'Origen': 'Proyecto universitario', 'Plataforma': 'Android', 'Descargas': '50+ (Google Play)', 'Estado': 'Sin mantenimiento desde dic 2023' },
+      enlaces: [
+        { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.nibble.MeShop' },
+      ],
+      aprendizaje:
+        'MeShop nació de un proyecto de la universidad, ya en los últimos semestres. Buscamos un problema real: los ' +
+        'estudiantes de semestres avanzados se quedan con cosas que ya no usan, y los de primeros semestres las necesitan. ' +
+        'La idea era que se las pudieran pasar y ahorrar un poco de dinero.\n\n' +
+        'Elegí Supabase porque se decía que Firebase podía salir caro al escalar, y porque una base de datos relacional da ' +
+        'mejores consultas. Siempre me ha gustado usar la mejor tecnología, pero aprendí que también hay que saber cuándo ' +
+        'usarla: un proyecto que nace no tiene millones de usuarios, y Firebase casi no cobra al inicio. Lo importante es ' +
+        'saber manejar lecturas y escrituras, y migrar si de verdad crece.\n\n' +
+        'A los estudiantes les gustó, pero darle mantenimiento fue el problema. Era antes de la IA, cada funcionalidad ' +
+        'tomaba mucho tiempo y con la universidad me sentí desbordado. Los anuncios los dimos casi por cortesía, sin cobrar ' +
+        'nada, y aprendí que también hay que saber vender publicidad. Con el tiempo dejó de ser prioridad y se perdió la ' +
+        'pasión, aunque si estuviera más cerca del problema me gustaría retomarlo: los universitarios son una comunidad muy ' +
+        'bonita y un gran punto de partida.\n\n' +
+        'Lo que más me dejó fue entender la importancia de un buen dashboard. El de MeShop era muy simple, y para saber ' +
+        'cuántos usaban la app o qué estaban haciendo tenía que ir a la base de datos a hacer consultas a mano. Desde ' +
+        'entonces es algo que tomo muy en cuenta en cada app, como en Calet y Jolom.',
+      cv: {
+        impacto: 1,                // proyecto abandonado: solo entra al CV si sobra espacio
+        inicio: null,              // ⚠️ ¿cuándo empezaste?
+        fin: '2023-12',            // última actualización en Google Play
+        logros: ['Aplicación Android de compraventa universitaria desarrollada con Flutter y Supabase y publicada en Google Play.'],
+      },
+    },
+    {
+      id: 'itzam-wars',
+      nombre: 'Itzam Wars',
+      emoji: '⚔️',
+      icono: 'assets/proyectos/itzam-wars.png',
+      color: '#2ecc9a',
+      resumen: 'Videojuego 3D para Android hecho en Unity durante la universidad.',
+      descripcion:
+        'Videojuego 3D desarrollado con Unity para un curso de programación de videojuegos de la universidad, junto a ' +
+        'mis amigos. Hice la mayor parte de la programación y el modelado 3D en Blender, y lo publiqué en Google Play. ' +
+        'Ya no está disponible porque dejé de darle mantenimiento.',
+      tecnologias: ['Unity', 'C#', 'Blender', 'Modelado 3D'],
+      datos: { 'Plataforma': 'Android', 'Equipo': 'Con amigos de la universidad', 'Estado': 'Retirado de Google Play' },
+      enlaces: [],
+      aprendizaje:
+        'Itzam Wars nació en un curso de programación de videojuegos de la universidad, y lo hice con mis amigos. ' +
+        'El nombre une el maya con la palabra en inglés para guerra.\n\n' +
+        'Lo más difícil fue el modelado 3D. No sabía hacerlo, pero me llamó la atención y aprendí bastante de Blender. ' +
+        'Me enseñó que no todo es fácil: si quiero aprender algo, tengo que invertirle tiempo, empezar por algo pequeño ' +
+        'y después ir a lo grande.\n\n' +
+        'Publicarlo en Google Play daba puntos extra, no era obligatorio, pero me propuse que mi juego iba a estar en la ' +
+        'tienda y lo cumplí. Fue mi primera app publicada y fui el único de la clase que lo logró. Más que eso, me alegra ' +
+        'haberme demostrado que podía hacerlo.\n\n' +
+        'Trabajamos en equipo, pero como llevábamos varios proyectos a la vez, la mayor parte me tocó a mí. Aprendí a ' +
+        'gestionar varios proyectos al mismo tiempo y a priorizar.\n\n' +
+        'Lo dejé de mantener porque era un juego simple, sin una forma de generar ingresos, y hacerlo todo a mano, ' +
+        'programación y gráficos, antes de la IA, era agotador. Lo que más me dejó fue aprender a ver las limitaciones: ' +
+        'quise hacerlo en 3D cuando en 2D habría funcionado y rendido mejor. Ahí aprendí a elegir la herramienta, el ' +
+        'lenguaje y el enfoque correctos para cada proyecto.',
+      cv: {
+        impacto: 2,
+        inicio: null,              // ⚠️ falta la fecha
+        fin: null,                 // ⚠️ ¿en qué año lo dejaste de mantener?
+        logros: ['Videojuego 3D desarrollado con Unity y Blender y publicado en Google Play, aplicando programación y modelado 3D; único proyecto de la clase publicado en la tienda.'],
+      },
     },
   ],
 
@@ -119,7 +425,7 @@ export const contenido = {
     },
     {
       nombre: 'LinkedIn', tipo: 'Profesional', usuario: 'Gerson Pérez Menchú',
-      url: 'https://www.linkedin.com/in/gerson-p%C3%A9rez-mench%C3%BA-290188347/',
+      url: 'https://www.linkedin.com/in/gerson-p-m-290188347/',
       descripcion: 'Mi perfil profesional: experiencia, estudios y proyectos.',
       icono: 'assets/redes/linkedin.svg', avatar: 'assets/perfil.jpg', emoji: 'in', color: '#0a66c2',
     },
@@ -183,7 +489,6 @@ export const contenido = {
     raton: '🖱️ Clic, clic. Sí, funciona.',
     telefono: '📵 Modo no molestar: estoy programando.',
     tablet: '📝 Aquí boceto las apps antes de programarlas.',
-    monitor2: '🐛 Aquí es donde pasa la magia (y los bugs).',
     repisa: '🔑 Si no encuentro mis llaves, están aquí.',
     tela: '🧵 Tejido típico. Le da el toque de casa al escritorio.',
   },

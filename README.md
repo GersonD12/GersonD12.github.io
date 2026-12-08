@@ -14,7 +14,8 @@ Cada objeto abre una sección:
 | 🎧 Audífonos | Mi música |
 | 🎮 Consola / control | Juegos favoritos |
 | 📱 Teléfono en el trípode | Redes sociales |
-| 🐭 Mouse, tablet, repisa, tela, monitor 2 | Mensajitos sorpresa |
+| 🖥️ Monitor 2 | Mi trayectoria como un `git log`. Clic para acercarte; clic en una línea abre esa experiencia o estudio |
+| 🐭 Mouse, tablet, repisa, tela | Mensajitos sorpresa |
 
 No usa ningún build ni `npm install`: son archivos estáticos listos para GitHub Pages.
 
@@ -24,6 +25,7 @@ Todo está en **`data/contenido.js`**: nombre, proyectos, juegos, redes, música
 
 - **Tu foto:** guárdala como `assets/foto.jpg` (horizontal, unos 1600×900 px). Es el fondo de pantalla del monitor; con `fondoEnfoque` eliges qué parte se ve.
 - **Sobre mí:** se edita en `sobreMi` (bio, datos rápidos, "ahora mismo", gustos y botones).
+- **Trayectoria:** se edita en `experiencia` y `formacion`. La pantalla del segundo monitor se arma sola con esas fechas.
 - **Íconos y capturas de apps:** guárdalos en `assets/proyectos/` y pon la ruta en `icono` / `capturas`.
 - **Spotify:** pega el link de una playlist en `musica.playlist` y se muestra el reproductor.
 
@@ -59,4 +61,3 @@ assets/             tus imágenes
 
 - Reemplazar piezas por modelos `.glb` hechos en Blender (consola, audífonos, teclado).
 - "Hornear" la iluminación en Blender para que se vea más realista y cargue más ligero.
-- Darle una sección al segundo monitor (por ejemplo "Sobre mí" o un blog).

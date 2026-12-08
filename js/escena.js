@@ -345,31 +345,26 @@ export function construirEscena(scene, pantallas) {
   pon(caja(3.2, 2.0, 0.25, plata, 0.1), 0, 3.3, -0.18, monitor2);
   const pantalla2 = new THREE.Mesh(
     new THREE.PlaneGeometry(5.3, 2.98),
-    new THREE.MeshBasicMaterial({ map: pantallas.codigo.textura, toneMapped: false }),
+    new THREE.MeshBasicMaterial({ map: pantallas.trayectoria.textura, toneMapped: false }),
   );
   pon(pantalla2, 0, 3.42, 0.072, monitor2);
   pon(new THREE.PointLight('#8fb0ff', 3, 8, 2), 0, 3.0, 1.5, monitor2);
-  registrar(monitor2, { curiosidad: 'monitor2' });
+  registrar(monitor2, { seccion: 'trayectoria', etiqueta: '🧭 Mi trayectoria' });
 
-  // ---------- audífonos en su soporte ----------
+  // ---------- audífonos acostados sobre la mesa ----------
   const audifonos = new THREE.Group();
-  audifonos.position.set(5.4, 0, 0.3);
-  audifonos.rotation.y = -0.2;
-  pon(cilindro(0.7, 0.72, 0.1, negroMate, 28), 0, 0.05, 0, audifonos);
-  pon(cilindro(0.07, 0.07, 3.25, negroMate, 10), 0, 1.7, 0, audifonos);
-  pon(
-    malla(new THREE.TorusGeometry(0.16, 0.035, 8, 32), new THREE.MeshBasicMaterial({ color: '#3dff8f', toneMapped: false })),
-    0, 2.35, 0.08, audifonos,
-  );
-  pon(new THREE.PointLight('#3dff8f', 0.5, 2.5, 2), 0, 2.35, 0.5, audifonos);
-  pon(caja(0.9, 0.14, 0.45, negroMate, 0.05), 0, 3.38, 0, audifonos);
+  audifonos.position.set(6.6, 0.43, 2.1);
+  audifonos.rotation.y = 0.35;
+  const cuerpo = new THREE.Group(); // se arma de pie y luego se acuesta
+  cuerpo.rotation.x = -Math.PI / 2;
+  audifonos.add(cuerpo);
   const plataAuris = M('#b9bcc2', { roughness: 0.35, metalness: 0.5 });
-  pon(malla(new THREE.TorusGeometry(0.95, 0.09, 8, 28, Math.PI), plataAuris), 0, 2.45, 0, audifonos);
+  pon(malla(new THREE.TorusGeometry(0.95, 0.09, 8, 28, Math.PI), plataAuris), 0, 0.9, 0, cuerpo);
   const cojin = M('#55585e', { roughness: 0.95 });
   for (const s of [-1, 1]) {
-    audifonos.add(barra([s * 0.95, 2.45, 0], [s * 1.0, 2.05, 0], 0.05, plataAuris));
-    pon(caja(0.42, 1.1, 0.85, plataAuris, 0.18), s * 1.02, 1.55, 0, audifonos);
-    pon(caja(0.28, 0.95, 0.72, cojin, 0.12), s * 0.78, 1.55, 0, audifonos);
+    cuerpo.add(barra([s * 0.95, 0.9, 0], [s * 1.0, 0.5, 0], 0.05, plataAuris));
+    pon(caja(0.42, 1.1, 0.85, plataAuris, 0.18), s * 1.02, 0, 0, cuerpo);
+    pon(caja(0.28, 0.95, 0.72, cojin, 0.12), s * 0.78, 0, 0, cuerpo);
   }
   registrar(audifonos, { seccion: 'musica', etiqueta: '🎧 Mi música' });
 
@@ -399,7 +394,7 @@ export function construirEscena(scene, pantallas) {
   for (const puntos of [
     [[-1.0, 0.1, -2.5], [0.0, 0.05, -2.3], [1.2, 0.06, -2.6], [2.6, 0.05, -2.4], [3.4, 0.1, -2.6]],
     [[0.6, 0.6, -2.4], [0.9, 0.05, -2.9], [1.8, 0.05, -3.4], [2.5, -0.2, -3.85], [2.6, -4, -3.85]],
-    [[5.4, 0.05, 0.6], [6.5, 0.05, 0.9], [7.6, 0.05, 1.4], [8.4, -0.1, 2.0], [8.6, -3, 2.4]],
+    [[7.6, 0.1, 1.8], [8.0, 0.05, 2.3], [8.35, 0.02, 2.8], [8.55, -0.2, 3.0], [8.6, -3, 3.1]],
   ]) {
     scene.add(tubo(puntos, 0.035, M('#0b0b0c', { roughness: 0.6 })));
   }
@@ -434,6 +429,15 @@ export function construirEscena(scene, pantallas) {
       normal: new THREE.Vector3(0, 0, 1),
       ancho: 6.32,
       alto: 3.72,
+    },
+    monitor2: {
+      pantalla: pantalla2,
+      centro: pantalla2.getWorldPosition(new THREE.Vector3()),
+      normal: new THREE.Vector3(0, 0, 1).applyQuaternion(pantalla2.getWorldQuaternion(new THREE.Quaternion())),
+      // la cámara lo mira un poco desde la derecha para que el monitor principal no tape su orilla izquierda
+      vista: new THREE.Vector3(0, 0, 1).applyQuaternion(pantalla2.getWorldQuaternion(new THREE.Quaternion())).add(new THREE.Vector3(0.38, 0, 0)).normalize(),
+      ancho: 6.0,
+      alto: 3.2,
     },
   };
 }

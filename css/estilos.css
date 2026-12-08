@@ -87,7 +87,11 @@ body {
 .dock button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 @media (max-width: 600px) {
   .dock .texto { display: none; }
-  .dock button { font-size: 20px; padding: 10px 13px; }
+  .dock { gap: 2px; padding: 5px; }
+  .dock button { font-size: 20px; padding: 10px; }
+}
+@media (max-width: 380px) {
+  .dock button { font-size: 19px; padding: 9px 8px; }
 }
 
 /* ---------- etiqueta que sigue al mouse ---------- */
@@ -312,6 +316,30 @@ body {
 .m-texto p { color: #e3d9cd; line-height: 1.6; font-size: 15px; }
 .m-texto p + p { margin-top: 10px; }
 
+/* experiencia y formación en "Sobre mí" */
+.lineas { display: grid; gap: 10px; }
+.linea { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); }
+.linea__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }
+.linea__cabeza strong { font-size: 15.5px; }
+.linea__fecha { font: 400 12px var(--mono); color: var(--suave); }
+.linea__lugar { color: var(--acento); font-size: 13.5px; margin-top: 2px; }
+.linea > p:not(.linea__lugar) { color: #e3d9cd; font-size: 14px; line-height: 1.55; margin-top: 8px; }
+.linea__logros { margin: 8px 0 0 18px; display: grid; gap: 5px; color: #e3d9cd; font-size: 14px; line-height: 1.5; }
+.linea__logros--suelta { margin-top: 0; font-size: 14.5px; }
+
+/* 💭 lo que aprendí */
+.aprendizaje {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--verde);
+  border-radius: 0 12px 12px 0;
+  background: rgba(57, 255, 136, 0.06);
+}
+.aprendizaje p { color: #e3d9cd; line-height: 1.6; font-size: 14.5px; font-style: italic; }
+.aprendizaje p + p { margin-top: 8px; }
+.linea .aprendizaje { margin-top: 10px; }
+.aprendizaje span { display: block; font: 400 11.5px var(--mono); color: var(--suave); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips span {
   font: 500 12.5px var(--mono);
@@ -337,6 +365,7 @@ body {
 }
 .boton:hover { transform: translateY(-2px); }
 .boton--sec { background: rgba(255, 255, 255, 0.08); color: var(--texto); }
+button.boton { appearance: none; border: 0; font-family: var(--fuente); cursor: pointer; }
 
 /* juegos */
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }

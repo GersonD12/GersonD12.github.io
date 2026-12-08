@@ -28,6 +28,31 @@ function spotify(link) {
   return m ? { url: `https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`, alto: m[1] === 'track' ? 152 : 352 } : null;
 }
 
+const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+// '2025-04' -> 'Abr 2025'; '2024' -> '2024'
+const fecha = (f) => {
+  const [a, m] = String(f || '').split('-');
+  return m ? `${MESES[Number(m) - 1] || ''} ${a}`.trim() : a || '';
+};
+const periodo = (cv = {}) =>
+  cv.inicio ? `${fecha(cv.inicio)} – ${cv.fin ? fecha(cv.fin) : 'Actualidad'}` : cv.fin ? fecha(cv.fin) : '';
+
+// 💭 lo que aprendió con un proyecto o experiencia (solo si lo escribió)
+const aprendizaje = (t) =>
+  t ? `<h3 class="m-sub">Lo que aprendí</h3><blockquote class="aprendizaje">${parrafos(t)}</blockquote>` : '';
+
+// una entrada de experiencia o formación para "Sobre mí"
+const entrada = (e) => `
+  <article class="linea">
+    <div class="linea__cabeza">
+      <strong>${esc(e.puesto || e.titulo)}</strong>
+      ${periodo(e.cv) ? `<span class="linea__fecha">${esc(periodo(e.cv))}</span>` : ''}
+    </div>
+    ${e.lugar ? `<p class="linea__lugar">${esc(e.lugar)}</p>` : ''}
+    ${lista(e.cv?.logros).length ? `<ul class="linea__logros">${e.cv.logros.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : e.resumen ? `<p>${esc(e.resumen)}</p>` : ''}
+    ${e.aprendizaje ? `<blockquote class="aprendizaje"><span>Lo que aprendí</span>${parrafos(e.aprendizaje)}</blockquote>` : ''}
+  </article>`;
+
 const iniciales = (nombre) =>
   String(nombre || '?').trim().split(/\s+/).map((s) => s[0]).slice(0, 2).join('').toUpperCase();
 
@@ -129,8 +154,17 @@ const vistas = {
     ${datos.length ? `<h3 class="m-sub">Datos rápidos</h3><dl class="datos">${datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
     ${ahora.length ? `<h3 class="m-sub">Ahora mismo</h3><ul class="ahora">${ahora.map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')}</ul>` : ''}
     ${lista(s.gustos).length ? `<h3 class="m-sub">Cosas que me gustan</h3><div class="chips chips--calidos">${s.gustos.map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
-    ${lista(s.enlaces).length ? `<div class="enlaces">${s.enlaces.map((e, i) => `<a class="boton${i ? ' boton--sec' : ''}" href="${enlace(e.url)}" target="_blank" rel="noopener">${esc(e.texto)} ↗</a>`).join('')}</div>` : ''}`;
+    <div class="enlaces">
+      ${lista(s.enlaces).map((e) => `<a class="boton" href="${enlace(e.url)}" target="_blank" rel="noopener">${esc(e.texto)} ↗</a>`).join('')}
+      ${lista(C.experiencia).length || lista(C.formacion).length ? `<button class="boton boton--sec" type="button" data-abrir="trayectoria">🧭 Ver mi trayectoria →</button>` : ''}
+    </div>`;
   },
+
+  trayectoria: () =>
+    cabecera('🧭', 'Mi trayectoria', 'Dónde he trabajado, estudiado y crecido') +
+    (lista(C.experiencia).length ? `<h3 class="m-sub">Experiencia</h3><div class="lineas">${C.experiencia.map(entrada).join('')}</div>` : '') +
+    (lista(C.formacion).length ? `<h3 class="m-sub">Formación</h3><div class="lineas">${C.formacion.map(entrada).join('')}</div>` : ''),
+
 
   juegos: () =>
     cabecera('🎮', 'Mis juegos favoritos', 'Lo que juego cuando cierro el editor') +
@@ -225,10 +259,21 @@ function vistaProyecto(p) {
       <div><h2 id="modal-titulo">${esc(p.nombre)}</h2>${p.resumen ? `<p>${esc(p.resumen)}</p>` : ''}</div>
     </header>
     ${lista(p.tecnologias).length ? `<div class="chips">${p.tecnologias.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    ${aprendizaje(p.aprendizaje)}
     ${p.descripcion ? `<h3 class="m-sub">La historia</h3><div class="m-texto">${parrafos(p.descripcion)}</div>` : ''}
     ${datos.length ? `<h3 class="m-sub">Datos</h3><dl class="datos">${datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
     ${lista(p.capturas).length ? `<h3 class="m-sub">Capturas</h3><div class="capturas">${p.capturas.map((src) => `<img src="${esc(src)}" alt="Captura de ${esc(p.nombre)}" loading="lazy">`).join('')}</div>` : ''}
     ${lista(p.enlaces).length ? `<div class="enlaces">${p.enlaces.map((e, i) => `<a class="boton${i ? ' boton--sec' : ''}" href="${enlace(e.url)}" target="_blank" rel="noopener">${esc(e.texto)} ↗</a>`).join('')}</div>` : ''}`;
+}
+
+// Ficha de una experiencia o formación (se abre desde la terminal del segundo monitor)
+function vistaEntrada(e) {
+  const formacion = !e.puesto;
+  return `
+    ${cabecera(formacion ? '🎓' : '💼', e.puesto || e.titulo, [e.lugar, periodo(e.cv)].filter(Boolean).join(' · '))}
+    ${lista(e.tecnologias).length ? `<div class="chips">${e.tecnologias.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    ${aprendizaje(e.aprendizaje)}
+    ${lista(e.cv?.logros).length ? `<h3 class="m-sub">${formacion ? 'Logros' : 'Lo que hice'}</h3><ul class="linea__logros linea__logros--suelta">${e.cv.logros.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : e.resumen ? `<div class="m-texto"><p>${esc(e.resumen)}</p></div>` : ''}`;
 }
 
 // ---------- abrir / cerrar ----------
@@ -244,6 +289,7 @@ function abrir(html) {
 
 export const abrirSeccion = (id) => vistas[id] && abrir(vistas[id]());
 export const abrirProyecto = (p) => abrir(vistaProyecto(p));
+export const abrirEntrada = (e) => abrir(vistaEntrada(e));
 export const modalAbierto = () => !modal.hidden;
 
 export function cerrarModal() {
@@ -255,6 +301,9 @@ export function cerrarModal() {
 
 modal.addEventListener('click', (e) => {
   if (e.target.closest('[data-cerrar]')) return cerrarModal();
+  // botones que llevan a otra sección (p. ej. "Ver mi trayectoria"): main.js decide si acerca la cámara
+  const seccion = e.target.closest('[data-abrir]');
+  if (seccion) return document.dispatchEvent(new CustomEvent('ir-a-seccion', { detail: seccion.dataset.abrir }));
   const boton = e.target.closest('[data-proyecto]');
   if (boton) {
     const p = lista(C.proyectos).find((x) => x.id === boton.dataset.proyecto);

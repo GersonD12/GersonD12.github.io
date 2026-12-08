@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { contenido } from '../data/contenido.js';
-import { abrirSeccion, abrirProyecto, cerrarModal, modalAbierto } from './modales.js';
+import { abrirSeccion, abrirProyecto, abrirEntrada, cerrarModal, modalAbierto } from './modales.js';
 import { crearPantallas } from './pantallas.js';
 import { construirEscena } from './escena.js';
 
@@ -20,7 +20,9 @@ if (matchMedia('(hover: none)').matches) {
   pista.textContent = innerWidth < innerHeight ? 'Toca los objetos · desliza a los lados 👆' : 'Toca los objetos de mi escritorio 👆';
 }
 
-let modo = 'general'; // 'general' o 'monitor'
+// Secciones que, en vez de abrir un modal, acercan la cámara a un monitor (clave en el mundo 3D)
+const ACERCABLES = { proyectos: 'monitor', trayectoria: 'monitor2' };
+let modo = 'general'; // 'general' o una clave de ACERCABLES
 let seccionDock = null;
 let escena3D = null;
 
@@ -38,14 +40,14 @@ const ocultarEtiqueta = () => etiqueta.classList.remove('visible');
 
 function irA(nuevo) {
   modo = nuevo;
-  volver.hidden = nuevo !== 'monitor';
+  volver.hidden = nuevo === 'general';
   ocultarEtiqueta();
   escena3D?.reencuadrar();
 }
 
 function activarSeccion(seccion) {
   ocultarPista();
-  if (seccion === 'proyectos' && escena3D) irA('monitor');
+  if (ACERCABLES[seccion] && escena3D) irA(seccion);
   else abrirSeccion(seccion);
 }
 
@@ -57,11 +59,16 @@ document.querySelectorAll('.dock button').forEach((b) => {
   b.addEventListener('focus', () => (seccionDock = s));
   b.addEventListener('blur', () => (seccionDock = null));
 });
+// botones dentro de los modales que llevan a otra sección
+document.addEventListener('ir-a-seccion', (e) => {
+  cerrarModal();
+  activarSeccion(e.detail);
+});
 volver.addEventListener('click', () => irA('general'));
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (modalAbierto()) cerrarModal();
-  else if (modo === 'monitor') irA('general');
+  else if (modo !== 'general') irA('general');
 });
 
 // ---------- 3D ----------
@@ -104,9 +111,9 @@ async function iniciar3D() {
     const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const distancia = (ancho, alto) => Math.max(ancho / 2 / (tv * aspecto), alto / 2 / tv);
 
-    if (modo === 'monitor') {
-      const { centro, normal, ancho, alto } = mundo.monitor;
-      return { objetivo: centro.clone(), posicion: centro.clone().addScaledVector(normal, distancia(ancho * 1.08, alto * 1.25)), pan: 0, mov: 0.2 };
+    if (ACERCABLES[modo]) {
+      const { centro, normal, vista, ancho, alto } = mundo[ACERCABLES[modo]];
+      return { objetivo: centro.clone(), posicion: centro.clone().addScaledVector(vista || normal, distancia(ancho * 1.08, alto * 1.25)), pan: 0, mov: 0.2 };
     }
     const ancho = vertical ? 11 : 18.5;
     return {
@@ -147,25 +154,32 @@ async function iniciar3D() {
     const h = rayo.intersectObjects(mundo.colisionables, false)[0];
     const raiz = h?.object.userData.raiz;
     if (!raiz) return null;
-    // ¿qué hay en la pantalla del monitor bajo el puntero? (tu nombre o una app)
-    const elemento = h.object === mundo.monitor.pantalla && h.uv ? pantallas.principal.elementoEn(h.uv) : null;
+    // ¿qué hay en la pantalla bajo el puntero? (tu nombre, una app o una línea de la trayectoria)
+    let elemento = null;
+    if (h.uv && h.object === mundo.monitor.pantalla) elemento = pantallas.principal.elementoEn(h.uv);
+    if (h.uv && h.object === mundo.monitor2.pantalla && modo === 'trayectoria') {
+      const hito = pantallas.trayectoria.elementoEn(h.uv);
+      if (hito) elemento = { tipo: 'hito', hito };
+    }
     return { datos: raiz.userData, elemento };
   }
 
   function hover(x, y) {
     const g = golpe(x, y);
     const el = g?.elemento;
-    pantallas.principal.resaltar(el ? (el.tipo === 'perfil' ? 'perfil' : el.proyecto.id) : null);
+    pantallas.principal.resaltar(el?.tipo === 'perfil' ? 'perfil' : el?.tipo === 'proyecto' ? el.proyecto.id : null);
+    pantallas.trayectoria.resaltar(el?.tipo === 'hito' ? el.hito.id : null);
     const seccion = g?.datos.seccion;
-    seccionHover = seccion && seccion !== 'proyectos' ? seccion : null;
+    seccionHover = seccion && !ACERCABLES[seccion] ? seccion : null;
 
     let texto = '';
     if (el?.tipo === 'perfil') texto = '👋 Sobre mí';
+    else if (el?.tipo === 'hito') texto = `${el.hito.icono} ${el.hito.texto}`;
     else if (el) texto = `${el.proyecto.emoji || '📱'} ${el.proyecto.nombre}`;
-    else if (seccion === 'proyectos') texto = modo === 'monitor' ? '' : '🖥️ Mis proyectos · clic para acercarte';
+    else if (ACERCABLES[seccion]) texto = modo === seccion ? '' : `${g.datos.etiqueta} · clic para acercarte`;
     else if (g?.datos.etiqueta) texto = g.datos.etiqueta;
 
-    const clicable = g && (el || (seccion && !(seccion === 'proyectos' && modo === 'monitor')) || g.datos.curiosidad);
+    const clicable = g && (el || (seccion && modo !== seccion) || g.datos.curiosidad);
     lienzo.style.cursor = clicable ? 'pointer' : '';
 
     if (!texto) return ocultarEtiqueta();
@@ -180,14 +194,16 @@ async function iniciar3D() {
     ocultarPista();
     const g = golpe(x, y);
     if (!g) {
-      if (modo === 'monitor') irA('general');
+      if (modo !== 'general') irA('general');
       return;
     }
-    if (g.elemento?.tipo === 'perfil') return abrirSeccion('sobreMi');
-    if (g.elemento) return abrirProyecto(g.elemento.proyecto);
+    const el = g.elemento;
+    if (el?.tipo === 'perfil') return abrirSeccion('sobreMi');
+    if (el?.tipo === 'hito') return abrirEntrada(el.hito.item);
+    if (el) return abrirProyecto(el.proyecto);
     const { seccion, curiosidad } = g.datos;
-    if (seccion === 'proyectos') {
-      if (modo !== 'monitor') irA('monitor');
+    if (ACERCABLES[seccion]) {
+      if (modo !== seccion) irA(seccion);
       return;
     }
     if (seccion) return abrirSeccion(seccion);
@@ -218,6 +234,7 @@ async function iniciar3D() {
     raton.set(0, 0);
     seccionHover = null;
     pantallas.principal.resaltar(null);
+    pantallas.trayectoria.resaltar(null);
     ocultarEtiqueta();
   });
 
@@ -242,12 +259,12 @@ async function iniciar3D() {
     const activa = seccionHover || seccionDock;
     const k = reducido ? 1 : 1 - Math.exp(-dt * 12);
     for (const obj of mundo.interactivos) {
-      const alto = activa && activa !== 'proyectos' && obj.userData.seccion === activa ? 0.14 : 0;
+      const alto = activa && !ACERCABLES[activa] && obj.userData.seccion === activa ? 0.14 : 0;
       obj.position.y += (obj.userData.baseY + alto - obj.position.y) * k;
     }
 
     pantallas.principal.tick();
-    pantallas.codigo.tick(t);
+    pantallas.trayectoria.tick(t);
     renderer.render(scene, camera);
   });
 

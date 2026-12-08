@@ -307,134 +307,146 @@ function pantallaPrincipal(c, foto, iconos, renderer) {
   };
 }
 
-// ---------- monitor secundario: editor de código decorativo ----------
-const CODIGO = [
-  "import 'package:vida/cafe.dart';",
-  '',
-  'class Yo extends StatelessWidget {',
-  '  Yo({super.key});',
-  '',
-  "  final pasion = 'crear apps';",
-  '  final combustible = Cafe.doble();',
-  '',
-  '  @override',
-  '  Widget build(BuildContext context) {',
-  '    return Escritorio(',
-  '      modo: Modo.nocturno,',
-  '      musica: true,',
-  '      bugs: 0, // 🤞',
-  '    );',
-  '  }',
-  '}',
-];
-const PALABRAS = new Set(['import', 'class', 'extends', 'final', 'return', 'const', 'super', 'true', 'false', 'var', 'void']);
+// ---------- monitor secundario: mi trayectoria como un `git log` con enlaces ----------
+const anio = (f) => String(f || '').slice(0, 4);
 
-function colorear(linea) {
-  const partes = [];
-  const re = /(\/\/.*$)|('[^']*')|(@\w+)|(\b\d+\b)|([A-Za-z_]\w*)|(\s+|.)/gu;
-  let m;
-  while ((m = re.exec(linea))) {
-    const t = m[0];
-    const siguiente = linea[m.index + t.length];
-    let col = '#abb2bf';
-    if (m[1]) col = '#7f848e';
-    else if (m[2]) col = '#98c379';
-    else if (m[3]) col = '#c678dd';
-    else if (m[4]) col = '#d19a66';
-    else if (m[5]) {
-      if (PALABRAS.has(t)) col = '#c678dd';
-      else if (/^[A-Z]/.test(t)) col = '#e5c07b';
-      else if (siguiente === '(') col = '#61afef';
-      else if (siguiente === ':') col = '#e06c75';
-    }
-    partes.push([t, col]);
+// hash corto estable para cada hito (solo decorativo)
+const hash = (t) =>
+  [...String(t)].reduce((a, ch) => (Math.imul(a, 31) + ch.charCodeAt(0)) >>> 0, 2166136261).toString(16).padStart(8, '0').slice(0, 7);
+
+// Junta experiencia y formación, de la más nueva a la más vieja.
+// Cada hito sabe qué abrir: { tipo: 'experiencia' | 'formacion', item }
+export function hitosTrayectoria(c) {
+  const hitos = [];
+  for (const e of c.experiencia || []) {
+    if (e.cv?.inicio) hitos.push({ id: `exp-${e.id}`, fecha: e.cv.inicio, texto: [e.puesto, e.lugar].filter(Boolean).join(' · '), color: '#40c4ff', icono: '💼', tipo: 'experiencia', item: e });
   }
-  return partes;
+  for (const f of c.formacion || []) {
+    if (f.cv?.inicio) hitos.push({ id: `for-${f.id}`, fecha: f.cv.inicio, texto: f.corto || f.titulo, color: '#c678dd', icono: '🎓', tipo: 'formacion', item: f });
+  }
+  return hitos.sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
 }
 
-function pantallaCodigo(renderer) {
+function pantallaTrayectoria(c, renderer) {
   const W = 1400;
   const H = 788;
   const [cv, ctx] = lienzo(W, H);
   const tex = textura(cv, renderer);
-  const lineas = CODIGO.map(colorear);
+  const hitos = hitosTrayectoria(c);
+  const x0 = 70;
+  const xg = x0 + 14;
+  const yIni = 200;
+  const alto = Math.min(86, Math.max(64, (H - yIni - 120) / Math.max(1, hitos.length)));
+  const caben = Math.max(1, Math.floor((H - yIni - 110) / alto) + 1);
+  const visibles = hitos.slice(0, caben);
+  // zona clicable de cada línea
+  const filas = visibles.map((h, i) => ({ h, y: yIni + i * alto, zona: { x: x0 - 20, y: yIni + i * alto - alto * 0.62, w: W - x0 - 30, h: alto } }));
   let cursor = true;
+  let resaltado = null;
 
   function dibujar() {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#1b1d23';
+    ctx.fillStyle = '#121418';
     ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#14161a';
-    ctx.fillRect(0, 0, 60, H);
-    for (let i = 0; i < 5; i++) {
-      ctx.fillStyle = i === 0 ? '#c8cdd6' : '#4b515c';
-      ctx.beginPath();
-      ctx.roundRect(18, 30 + i * 62, 24, 24, 6);
-      ctx.fill();
-    }
-    ctx.fillStyle = '#17191e';
-    ctx.fillRect(60, 0, 270, H);
-    ctx.font = `600 15px ${MONO}`;
-    ctx.fillStyle = '#8a91a0';
-    ctx.fillText('EXPLORADOR', 82, 34);
-    const archivos = [
-      ['▾ lib', 0, '#c8cdd6'], ['main.dart', 1, '#8fb7ff'], ['yo.dart', 1, '#ffffff'], ['cafe.dart', 1, '#8fb7ff'],
-      ['▸ widgets', 1, '#c8cdd6'], ['▸ assets', 0, '#c8cdd6'], ['pubspec.yaml', 0, '#d19a66'], ['README.md', 0, '#8a91a0'],
-    ];
-    archivos.forEach(([nombre, nivel, col], i) => {
-      const y = 78 + i * 34;
-      if (nombre === 'yo.dart') {
-        ctx.fillStyle = 'rgba(64,196,255,0.14)';
-        ctx.fillRect(60, y - 22, 270, 32);
-      }
-      ctx.fillStyle = col;
-      ctx.font = `400 17px ${MONO}`;
-      ctx.fillText(nombre, 84 + nivel * 22, y);
-    });
-    ctx.fillStyle = '#17191e';
-    ctx.fillRect(330, 0, W - 330, 46);
-    ctx.fillStyle = '#1b1d23';
-    ctx.fillRect(330, 0, 170, 46);
-    ctx.fillStyle = '#40c4ff';
-    ctx.fillRect(330, 0, 170, 3);
-    ctx.font = `400 17px ${MONO}`;
-    ctx.fillStyle = '#e6e9ef';
-    ctx.fillText('yo.dart', 360, 29);
-    ctx.fillStyle = '#7d8492';
-    ctx.fillText('cafe.dart', 530, 29);
 
-    const x0 = 420;
-    const y0 = 100;
-    ctx.font = `400 21px ${MONO}`;
-    lineas.forEach((partes, i) => {
-      const y = y0 + i * 34;
-      ctx.fillStyle = '#4b515c';
-      ctx.textAlign = 'right';
-      ctx.fillText(String(i + 1), x0 - 28, y);
-      ctx.textAlign = 'left';
-      let x = x0;
-      for (const [t, col] of partes) {
-        ctx.fillStyle = col;
-        ctx.fillText(t, x, y);
-        x += ctx.measureText(t).width;
-      }
-      if (i === 13 && cursor) {
-        ctx.fillStyle = '#40c4ff';
-        ctx.fillRect(x + 4, y - 22, 3, 28);
-      }
+    // barra de la ventana
+    ctx.fillStyle = '#1c1f25';
+    ctx.fillRect(0, 0, W, 58);
+    ['#ff5f57', '#febc2e', '#28c840'].forEach((col, i) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(34 + i * 30, 29, 9, 0, Math.PI * 2);
+      ctx.fill();
     });
-    ctx.fillStyle = '#0e7490';
-    ctx.fillRect(0, H - 34, W, 34);
-    ctx.fillStyle = '#e8f7ff';
-    ctx.font = `400 16px ${MONO}`;
-    ctx.fillText('main   ✓ 0 errores   Dart   UTF-8', 20, H - 11);
+    ctx.fillStyle = '#8a91a0';
+    ctx.font = `500 20px ${MONO}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('mi-trayectoria — zsh', W / 2, 36);
+    ctx.textAlign = 'left';
+
+    // comando
+    ctx.font = `600 30px ${MONO}`;
+    ctx.fillStyle = '#39ff88';
+    ctx.fillText('$', x0, 124);
+    ctx.fillStyle = '#e6e9ef';
+    ctx.fillText('git log --mi-trayectoria', x0 + 36, 124);
+
+    // línea del historial
+    if (filas.length > 1) {
+      ctx.strokeStyle = '#3a3f4a';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(xg, filas[0].y - 10);
+      ctx.lineTo(xg, filas[filas.length - 1].y - 10);
+      ctx.stroke();
+    }
+    for (const { h, y, zona } of filas) {
+      const activo = resaltado === h.id;
+      if (activo) {
+        ctx.fillStyle = 'rgba(64,196,255,0.12)';
+        ctx.beginPath();
+        ctx.roundRect(zona.x, zona.y, zona.w, zona.h, 12);
+        ctx.fill();
+      }
+      ctx.fillStyle = h.color;
+      ctx.beginPath();
+      ctx.arc(xg, y - 10, activo ? 14 : 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = `400 26px ${MONO}`;
+      ctx.fillStyle = '#e5c07b';
+      ctx.fillText(hash(h.texto + h.fecha), xg + 40, y);
+      ctx.fillStyle = '#8a91a0';
+      ctx.fillText(anio(h.fecha), xg + 190, y);
+      // el texto se ve como un enlace: subrayado y más brillante al pasar encima
+      ctx.font = `500 31px ${MONO}`;
+      const texto = recortar(ctx, h.texto, W - (xg + 290) - 110);
+      ctx.fillStyle = activo ? '#ffffff' : '#9fd8ff';
+      ctx.fillText(texto, xg + 290, y);
+      const ancho = ctx.measureText(texto).width;
+      ctx.fillStyle = activo ? '#ffffff' : 'rgba(159,216,255,0.45)';
+      ctx.fillRect(xg + 290, y + 7, ancho, activo ? 3 : 2);
+      ctx.fillStyle = activo ? '#40c4ff' : '#4b515c';
+      ctx.fillText('↗', xg + 290 + ancho + 18, y);
+    }
+    if (hitos.length > visibles.length) {
+      ctx.font = `400 24px ${MONO}`;
+      ctx.fillStyle = '#6b7280';
+      ctx.fillText(`… y ${hitos.length - visibles.length} más`, xg + 40, yIni + visibles.length * alto - 20);
+    }
+
+    // prompt con cursor
+    const yp = H - 44;
+    ctx.font = `600 30px ${MONO}`;
+    ctx.fillStyle = '#39ff88';
+    ctx.fillText('$', x0, yp);
+    if (cursor) {
+      ctx.fillStyle = '#40c4ff';
+      ctx.fillRect(x0 + 36, yp - 26, 16, 32);
+    }
+    ctx.font = `400 22px ${MONO}`;
+    ctx.fillStyle = '#6b7280';
+    ctx.textAlign = 'right';
+    ctx.fillText('toca una línea para abrirla', W - 50, yp);
+    ctx.textAlign = 'left';
     tex.needsUpdate = true;
   }
   dibujar();
 
   return {
     textura: tex,
+    // uv del raycast -> el hito bajo el puntero (o null)
+    elementoEn(uv) {
+      const x = uv.x * W;
+      const y = (1 - uv.y) * H;
+      const f = filas.find(({ zona: z }) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
+      return f ? f.h : null;
+    },
+    resaltar(id) {
+      if (id === resaltado) return;
+      resaltado = id;
+      dibujar();
+    },
     tick(t) {
       const visible = Math.floor(t * 1.8) % 2 === 0;
       if (visible !== cursor) {
@@ -517,7 +529,7 @@ export async function crearPantallas(c, renderer) {
   principal.tick();
   return {
     principal,
-    codigo: pantallaCodigo(renderer),
+    trayectoria: pantallaTrayectoria(c, renderer),
     redes: pantallaRedes(c, iconosRedes, renderer),
     telefono: pantallaTelefono(renderer),
   };
