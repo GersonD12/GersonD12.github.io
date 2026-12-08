@@ -312,7 +312,7 @@ export function construirEscena(scene, pantallas) {
   });
   teclado.add(teclas);
   pon(new THREE.PointLight('#3be6ff', 0.6, 2.5, 2), 0, 0.75, 0.2, teclado);
-  registrar(teclado, { seccion: 'lenguajes', etiqueta: '⌨️ Lenguajes que hablo' });
+  registrar(teclado, { seccion: 'tecnologias', etiqueta: '⌨️ Tecnologías que uso' });
 
   // cable del teclado
   scene.add(tubo([[-1.5, 0.15, 0.66], [-1.2, 0.07, 0.1], [-0.6, 0.06, -1.0], [0.0, 0.07, -2.4]], 0.03, negroMate));

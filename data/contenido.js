@@ -1,6 +1,6 @@
 // ✏️  EDITA ESTE ARCHIVO
 // Aquí vive TODO el contenido del portafolio. Para cambiar textos, proyectos,
-// juegos, redes, música o lenguajes no necesitas tocar ningún otro archivo.
+// juegos, redes, música o tecnologías no necesitas tocar ningún otro archivo.
 //
 // Imágenes: guárdalas dentro de la carpeta /assets y escribe la ruta, por ejemplo
 // "assets/foto.jpg" o "assets/proyectos/mi-app.png".
@@ -50,7 +50,7 @@ export const contenido = {
       'desarrollo asistidos por inteligencia artificial. Creador de Calet, red social móvil publicada con 800 usuarios registrados.',
     competencias: {
       'Tecnologías principales': 'Flutter, Dart, JavaScript, Node.js, React, Python y C#',
-      'Bases de datos y cloud': 'PostgreSQL, Azure SQL Database, SQL Server, MySQL, MongoDB y Firebase',
+      'Bases de datos y cloud': 'PostgreSQL, Azure SQL Database, SQL Server, MySQL, MongoDB, Firebase y Azure (1 año)',
       'Firebase': 'Cloud Firestore, Authentication, Storage y Cloud Functions',
       'Herramientas': 'Visual Studio Code, Cursor, Claude y Codex',
       'Prácticas': 'Git, arquitectura limpia, optimización móvil, Scrum, Kanban y desarrollo asistido por IA',
@@ -474,14 +474,62 @@ export const contenido = {
     ],
   },
 
-  // ⌨️ Teclado. "nivel" va de 0 a 100.
-  lenguajes: [
-    { nombre: 'Dart', nivel: 90, experiencia: '4 años', color: '#40c4ff' },
-    { nombre: 'JavaScript', nivel: 70, experiencia: '3 años', color: '#f7df1e' },
-    { nombre: 'TypeScript', nivel: 55, experiencia: '2 años', color: '#3178c6' },
-    { nombre: 'Python', nivel: 50, experiencia: '2 años', color: '#ffd43b' },
-    { nombre: 'SQL', nivel: 60, experiencia: '3 años', color: '#e38c00' },
-    { nombre: 'HTML / CSS', nivel: 75, experiencia: '4 años', color: '#e44d26' },
+  // ⌨️ Teclado: tecnologías que uso, agrupadas por categoría.
+  //   desde: año en que empezaste a usarla; los años de experiencia se calculan solos.
+  //   experiencia: texto fijo, para las que no tienen año de inicio.
+  //   enUso: true si la sigues usando hoy.
+  //   alias: otros nombres con los que aparece en tus proyectos (para mostrar dónde la usaste).
+  //   Los proyectos y trabajos donde la usaste salen solos de sus "tecnologias".
+  //   ≈ = año estimado a partir de tus proyectos y trabajos: corrígelo si no es así.
+  tecnologias: [
+    {
+      categoria: 'Lenguajes',
+      items: [
+        { nombre: 'Dart', desde: 2023, enUso: true, color: '#40c4ff' },
+        { nombre: 'JavaScript', desde: 2023, enUso: true, color: '#f7df1e' },
+        { nombre: 'SQL', desde: 2021, enUso: true, color: '#e38c00' },
+        { nombre: 'HTML / CSS', desde: 2023, enUso: true, color: '#e44d26' },   // dijiste 2022 o 2023
+        { nombre: 'TypeScript', experiencia: '2 años', color: '#3178c6' },
+        { nombre: 'Python', experiencia: '2 años', color: '#ffd43b' },
+        { nombre: 'C#', experiencia: '3 años', color: '#9b4f96' },
+      ],
+    },
+    {
+      categoria: 'Móvil y web',
+      items: [
+        { nombre: 'Flutter', desde: 2023, enUso: true, color: '#40c4ff' },     // ≈ igual que Dart
+        { nombre: 'Next.js', desde: 2026, enUso: true, color: '#e6e6e6' },     // ≈ dashboards de Calet y Jolom
+        { nombre: 'React', experiencia: '1 año', color: '#61dafb' },           // ≈ Cooperativa Salcajá
+        { nombre: 'Node.js', desde: 2023, enUso: true, color: '#68a063' },     // dijiste 3 o 4 años: en todos tus backends
+      ],
+    },
+    {
+      categoria: 'Backend y datos',
+      items: [
+        { nombre: 'Firebase', desde: 2025, enUso: true, color: '#ffca28', alias: ['Cloud Functions'] },  // ≈ desde la Cooperativa
+        { nombre: 'Supabase', experiencia: '1 año', color: '#3ecf8e' },
+        { nombre: 'PostgreSQL', experiencia: '1 año', color: '#6b9bd2' },      // ≈ Cooperativa Salcajá
+        { nombre: 'Azure SQL', experiencia: '1 año', color: '#3b9ce8', alias: ['Azure SQL Database'] },
+        { nombre: 'SQL Server', experiencia: '2 años', color: '#cc2927' },
+        { nombre: 'MySQL', experiencia: '3 años', color: '#4479a1' },
+        { nombre: 'MongoDB', experiencia: '1 año', color: '#47a248' },
+      ],
+    },
+    {
+      categoria: 'Cloud',
+      items: [{ nombre: 'Azure', experiencia: '1 año', color: '#0089d6' }],
+    },
+    {
+      categoria: 'Herramientas',
+      items: [
+        { nombre: 'Git y GitHub', desde: 2023, enUso: true, color: '#f05032' },
+        { nombre: 'Claude', desde: 2024, enUso: true, color: '#d97757' },
+        { nombre: 'Cursor', desde: 2024, enUso: true, color: '#9aa4b2' },
+        { nombre: 'Codex', desde: 2025, enUso: true, color: '#10a37f' },
+        { nombre: 'Unity', experiencia: '1 año', color: '#c8ccd2' },
+        { nombre: 'Blender', experiencia: '1 año', color: '#f5792a' },
+      ],
+    },
   ],
 
   // 🥚 Mensajitos al tocar objetos "decorativos". Cámbialos a tu estilo.

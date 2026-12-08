@@ -10,7 +10,7 @@ Cada objeto abre una sección:
 |---|---|
 | 🖥️ Monitor principal | Mi foto de fondo de pantalla y mis apps. Clic para acercarte; clic en un ícono abre la ficha del proyecto |
 | 👋 Mi nombre (en el monitor) | Sobre mí |
-| ⌨️ Teclado | Lenguajes de programación |
+| ⌨️ Teclado | Tecnologías que uso: lenguajes, frameworks y herramientas |
 | 🎧 Audífonos | Mi música |
 | 🎮 Consola / control | Juegos favoritos |
 | 📱 Teléfono en el trípode | Redes sociales |
@@ -21,7 +21,7 @@ No usa ningún build ni `npm install`: son archivos estáticos listos para GitHu
 
 ## Editar el contenido
 
-Todo está en **`data/contenido.js`**: nombre, proyectos, juegos, redes, música, lenguajes y los mensajes sorpresa.
+Todo está en **`data/contenido.js`**: nombre, proyectos, trayectoria, tecnologías, juegos, redes, música y los mensajes sorpresa.
 
 - **Tu foto:** guárdala como `assets/foto.jpg` (horizontal, unos 1600×900 px). Es el fondo de pantalla del monitor; con `fondoEnfoque` eliges qué parte se ve.
 - **Sobre mí:** se edita en `sobreMi` (bio, datos rápidos, "ahora mismo", gustos y botones).

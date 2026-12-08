@@ -229,19 +229,11 @@ const vistas = {
     );
   },
 
-  lenguajes: () =>
-    cabecera('⌨️', 'Lenguajes que hablo', 'Con la computadora, claro') +
-    `<div class="teclas">${lista(C.lenguajes)
-      .map((l) => {
-        const nivel = Math.max(0, Math.min(100, Number(l.nivel) || 0));
-        return `
-      <div class="tecla" style="--c:${color(l.color, '#40c4ff')}">
-        <span class="tecla__nombre">${esc(l.nombre)}</span>
-        ${l.experiencia ? `<span class="tecla__exp">${esc(l.experiencia)}</span>` : ''}
-        <div class="barra" role="meter" aria-label="Nivel de ${esc(l.nombre)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${nivel}"><i style="width:${nivel}%"></i></div>
-      </div>`;
-      })
-      .join('')}</div>`,
+  tecnologias: () =>
+    cabecera('⌨️', 'Tecnologías que uso', 'Lenguajes, frameworks y herramientas con los que construyo') +
+    lista(C.tecnologias)
+      .map((g) => `<h3 class="m-sub">${esc(g.categoria)}</h3><div class="teclas">${lista(g.items).map(tecla).join('')}</div>`)
+      .join(''),
 
   // Lista de proyectos: se usa si el 3D no carga
   proyectos: () =>
@@ -264,6 +256,32 @@ function vistaProyecto(p) {
     ${datos.length ? `<h3 class="m-sub">Datos</h3><dl class="datos">${datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
     ${lista(p.capturas).length ? `<h3 class="m-sub">Capturas</h3><div class="capturas">${p.capturas.map((src) => `<img src="${esc(src)}" alt="Captura de ${esc(p.nombre)}" loading="lazy">`).join('')}</div>` : ''}
     ${lista(p.enlaces).length ? `<div class="enlaces">${p.enlaces.map((e, i) => `<a class="boton${i ? ' boton--sec' : ''}" href="${enlace(e.url)}" target="_blank" rel="noopener">${esc(e.texto)} ↗</a>`).join('')}</div>` : ''}`;
+}
+
+// ---------- tecnologías como teclas ----------
+// "desde: 2023" se convierte en "3 años" y se actualiza solo cada año
+function aniosDe(t) {
+  if (!t.desde) return t.experiencia || '';
+  const n = Math.max(1, new Date().getFullYear() - Number(t.desde));
+  return `${n} ${n === 1 ? 'año' : 'años'}`;
+}
+
+// proyectos y trabajos donde aparece la tecnología (por nombre o alias)
+function usadaEn(t) {
+  const nombres = [t.nombre, ...lista(t.alias)].map((n) => n.toLowerCase());
+  const tiene = (x) => lista(x.tecnologias).some((n) => nombres.includes(String(n).toLowerCase()));
+  return [...lista(C.proyectos).filter(tiene).map((p) => p.nombre), ...lista(C.experiencia).filter(tiene).map((e) => e.lugar)];
+}
+
+function tecla(t) {
+  const anios = aniosDe(t);
+  const donde = usadaEn(t);
+  return `
+    <div class="tecla" style="--c:${color(t.color, '#40c4ff')}">
+      <span class="tecla__nombre">${esc(t.nombre)}</span>
+      ${anios || t.enUso ? `<span class="tecla__exp">${esc(anios)}${t.enUso ? `<b class="tecla__uso">${anios ? ' · ' : ''}en uso</b>` : ''}</span>` : ''}
+      ${donde.length ? `<span class="tecla__donde">${donde.slice(0, 3).map((n) => esc(n).replace(/ /g, '&nbsp;')).join(' · ')}${donde.length > 3 ? ` +${donde.length - 3}` : ''}</span>` : ''}
+    </div>`;
 }
 
 // Ficha de una experiencia o formación (se abre desde la terminal del segundo monitor)
