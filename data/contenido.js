@@ -20,7 +20,7 @@
 
 export const contenido = {
   nombre: 'Gerson Pérez Menchú',
-  titulo: 'Desarrollador de software · Flutter y web',
+  titulo: 'Desarrollador de software · apps y web',
   estado: 'Abierto a nuevos proyectos', // pon '' para ocultarlo
 
   // Tu foto es el FONDO DE PANTALLA del monitor (horizontal se ve mejor, ~1600x900).
@@ -589,6 +589,7 @@ export const contenido = {
   // 🥚 Mensajitos al tocar objetos "decorativos". Cámbialos a tu estilo.
   curiosidades: {
     raton: '🖱️ Clic, clic. Sí, funciona.',
+    macMini: '🍎 Mac mini: pequeñita, pero the best.',
     telefono: '📵 Modo no molestar: estoy programando.',
     repisa: '🔑 Si no encuentro mis llaves, están aquí.',
     tela: '🧵 Tejido típico. Le da el toque de casa al escritorio.',

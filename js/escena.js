@@ -406,7 +406,10 @@ export function construirEscena(scene, pantallas) {
   registrar(movil, { curiosidad: 'telefono' });
 
   // ---------- detalles detrás de los monitores ----------
-  pon(caja(1.3, 0.38, 1.3, plata, 0.12), 2.6, 0.19, -3.1, scene);
+  // Mac mini
+  const macMini = caja(1.3, 0.38, 1.3, plata, 0.12);
+  macMini.position.set(2.6, 0.19, -3.1);
+  registrar(macMini, { curiosidad: 'macMini' });
   pon(caja(0.8, 0.35, 0.5, negroMate, 0.08), -1.2, 0.175, -2.7, scene);
   pon(cilindro(0.35, 0.35, 0.08, blanco, 24), 1.9, 0.04, -2.6, scene);
   for (const puntos of [
