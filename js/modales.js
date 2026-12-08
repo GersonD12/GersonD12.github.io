@@ -5,6 +5,7 @@ const modal = document.getElementById('modal');
 const tarjeta = modal.querySelector('.modal__tarjeta');
 const cuerpo = document.getElementById('modal-contenido');
 let anterior = null;
+let abiertoEn = 0;
 
 // ---------- utilidades seguras ----------
 const esc = (s) =>
@@ -199,7 +200,7 @@ function reproducir() {
     return;
   }
   video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(c.titulo)} · ${esc(c.artista)}"
-    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
   video.hidden = false;
 }
 
@@ -371,6 +372,7 @@ function vistaEntrada(e) {
 // ---------- abrir / cerrar ----------
 function abrir(html) {
   if (modal.hidden) anterior = document.activeElement;
+  abiertoEn = performance.now();
   cuerpo.innerHTML = html;
   // si la foto no existe, se quita y quedan las iniciales
   cuerpo.querySelectorAll('img[data-respaldo]').forEach((img) => img.addEventListener('error', () => img.remove()));
@@ -390,6 +392,18 @@ export function cerrarModal() {
   cuerpo.innerHTML = ''; // detiene el reproductor de Spotify si estaba sonando
   if (anterior && document.contains(anterior)) anterior.focus({ preventScroll: true });
 }
+
+// El mismo toque que abrió el modal (sobre todo en celular) no debe "presionar" lo que quedó debajo del dedo
+modal.addEventListener(
+  'click',
+  (e) => {
+    if (performance.now() - abiertoEn < 450) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  },
+  true,
+);
 
 modal.addEventListener('click', (e) => {
   if (e.target.closest('[data-cerrar]')) return cerrarModal();

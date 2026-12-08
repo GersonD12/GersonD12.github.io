@@ -21,7 +21,10 @@ if (matchMedia('(hover: none)').matches) {
 }
 
 // Secciones que, en vez de abrir un modal, acercan la cámara a un monitor (clave en el mundo 3D)
-const ACERCABLES = { proyectos: 'monitor', trayectoria: 'monitor2' };
+const ACERCABLES = { proyectos: 'monitor', trayectoria: 'monitor2', redes: 'telefono' };
+// Acercables que abren su ventana solos en cuanto la cámara termina de acercarse
+const ABRE_DE_CERCA = ['redes'];
+let temporizadorAbrir;
 let modo = 'general'; // 'general' o una clave de ACERCABLES
 let seccionDock = null;
 let escena3D = null;
@@ -43,6 +46,11 @@ function irA(nuevo) {
   volver.hidden = nuevo === 'general';
   ocultarEtiqueta();
   escena3D?.reencuadrar();
+  // se abre cuando la cámara ya llegó (y no con el mismo toque, que podría "presionar" una red sin querer)
+  clearTimeout(temporizadorAbrir);
+  if (ABRE_DE_CERCA.includes(nuevo)) {
+    temporizadorAbrir = setTimeout(() => modo === nuevo && !modalAbierto() && abrirSeccion(nuevo), reducido ? 150 : 850);
+  }
 }
 
 function activarSeccion(seccion) {
@@ -176,10 +184,13 @@ async function iniciar3D() {
     if (el?.tipo === 'perfil') texto = '👋 Sobre mí';
     else if (el?.tipo === 'hito') texto = `${el.hito.icono} ${el.hito.texto}`;
     else if (el) texto = `${el.proyecto.emoji || '📱'} ${el.proyecto.nombre}`;
-    else if (ACERCABLES[seccion]) texto = modo === seccion ? '' : `${g.datos.etiqueta} · clic para acercarte`;
+    else if (ACERCABLES[seccion]) {
+      if (modo !== seccion) texto = `${g.datos.etiqueta} · clic para acercarte`;
+      else if (ABRE_DE_CERCA.includes(seccion)) texto = g.datos.etiqueta;
+    }
     else if (g?.datos.etiqueta) texto = g.datos.etiqueta;
 
-    const clicable = g && (el || (seccion && modo !== seccion) || g.datos.curiosidad);
+    const clicable = g && (el || (seccion && (modo !== seccion || ABRE_DE_CERCA.includes(seccion))) || g.datos.curiosidad);
     lienzo.style.cursor = clicable ? 'pointer' : '';
 
     if (!texto) return ocultarEtiqueta();
@@ -204,6 +215,7 @@ async function iniciar3D() {
     const { seccion, curiosidad } = g.datos;
     if (ACERCABLES[seccion]) {
       if (modo !== seccion) irA(seccion);
+      else if (ABRE_DE_CERCA.includes(seccion)) abrirSeccion(seccion);
       return;
     }
     if (seccion) return abrirSeccion(seccion);

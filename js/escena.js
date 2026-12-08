@@ -460,5 +460,13 @@ export function construirEscena(scene, pantallas) {
       ancho: 6.0,
       alto: 3.2,
     },
+    // teléfono de las redes: se encuadra con un poco de aire alrededor
+    telefono: {
+      pantalla: pantallaRedes,
+      centro: pantallaRedes.getWorldPosition(new THREE.Vector3()),
+      normal: new THREE.Vector3(0, 0, 1).applyQuaternion(pantallaRedes.getWorldQuaternion(new THREE.Quaternion())),
+      ancho: 2.6,
+      alto: 1.4,
+    },
   };
 }

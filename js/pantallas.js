@@ -461,7 +461,8 @@ function pantallaTrayectoria(c, renderer) {
 function pantallaRedes(c, iconos, renderer) {
   const W = 600;
   const H = 264;
-  const [cv, ctx] = lienzo(W, H);
+  const [cv, ctx] = lienzo(W * 2, H * 2); // doble resolución: la cámara se acerca a esta pantalla
+  ctx.scale(2, 2);
   const g = ctx.createLinearGradient(0, 0, W, H);
   g.addColorStop(0, '#1a1033');
   g.addColorStop(1, '#3a1440');
@@ -475,24 +476,27 @@ function pantallaRedes(c, iconos, renderer) {
     const x = x0 + i * paso;
     ctx.fillStyle = colorSeguro(r.color, '#7b5cff');
     ctx.beginPath();
-    ctx.arc(x, 110, radio, 0, Math.PI * 2);
+    ctx.arc(x, 100, radio, 0, Math.PI * 2);
     ctx.fill();
     const icono = iconos[i];
     if (icono) {
       const s = radio * 1.05;
-      ctx.drawImage(icono, x - s / 2, 110 - s / 2, s, s);
+      ctx.drawImage(icono, x - s / 2, 100 - s / 2, s, s);
     } else {
       ctx.fillStyle = '#fff';
       ctx.font = `700 ${Math.round(radio * 0.85)}px ${FUENTE}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(r.emoji || r.nombre?.[0] || '•', x, 112);
+      ctx.fillText(r.emoji || r.nombre?.[0] || '•', x, 102);
     }
   });
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
   ctx.font = `500 26px ${MONO}`;
   ctx.textAlign = 'center';
-  ctx.fillText(redes[0]?.usuario || '@yo', W / 2, 212);
+  ctx.fillText(redes[0]?.usuario || '@yo', W / 2, 198);
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.font = `400 15px ${MONO}`;
+  ctx.fillText('toca para ver mis redes', W / 2, 238);
   return textura(cv, renderer);
 }
 
