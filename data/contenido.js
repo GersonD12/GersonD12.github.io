@@ -590,7 +590,6 @@ export const contenido = {
   curiosidades: {
     raton: '🖱️ Clic, clic. Sí, funciona.',
     telefono: '📵 Modo no molestar: estoy programando.',
-    tablet: '📝 Aquí boceto las apps antes de programarlas.',
     repisa: '🔑 Si no encuentro mis llaves, están aquí.',
     tela: '🧵 Tejido típico. Le da el toque de casa al escritorio.',
   },

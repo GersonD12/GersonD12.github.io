@@ -223,14 +223,32 @@ export function construirEscena(scene, pantallas) {
   pon(caja(0.6, 0.45, 0.6, blanco, 0.15), -0.05, 4.4, -0.5, consola);
   registrar(consola, { seccion: 'juegos', etiqueta: '🎮 Mis juegos favoritos' });
 
-  // cable blanco que cuelga
-  scene.add(tubo([[-6.75, 0.6, 0.25], [-6.6, 0.05, 1.4], [-6.3, 0.04, 3.0], [-6.2, 0.04, 3.78], [-6.1, -0.4, 4.0], [-5.6, -3, 4.3], [-5.2, -7.7, 4.6]], 0.035, blanco));
-
-  // tablet
-  const tablet = caja(2.6, 0.08, 1.8, M('#a7abb1', { roughness: 0.3, metalness: 0.6 }), 0.06);
-  tablet.position.set(-6.9, 0.04, 2.6);
-  tablet.rotation.y = 0.15;
-  registrar(tablet, { curiosidad: 'tablet' });
+  // ---------- pila de libros (decoración) ----------
+  const libros = new THREE.Group();
+  libros.position.set(-6.2, 0, 2.85);
+  libros.rotation.y = 0.12;
+  const hojas = M('#efe6d2', { roughness: 0.95 });
+  // ancho, grosor, fondo, color de la pasta, giro
+  const pila = [
+    [2.5, 0.34, 1.75, '#8a2a30', 0],
+    [2.2, 0.28, 1.55, '#2c4c72', Math.PI + 0.16],   // este y el último, con las hojas hacia afuera
+    [2.35, 0.24, 1.6, '#3f6a4a', -0.1],
+    [1.9, 0.3, 1.35, '#c08a45', Math.PI + 0.24],
+  ];
+  let altura = 0;
+  for (const [w, h, d, color, giro] of pila) {
+    const pasta = M(color, { roughness: 0.6 });
+    const libro = new THREE.Group();
+    const tapa = 0.035;
+    pon(caja(w, tapa, d, pasta, 0.012), 0, tapa / 2, 0, libro);
+    pon(caja(w, tapa, d, pasta, 0.012), 0, h - tapa / 2, 0, libro);
+    pon(caja(w - 0.04, h - 0.02, 0.06, pasta, 0.025), 0, h / 2, d / 2 - 0.03, libro); // lomo, hacia la cámara
+    pon(caja(w - 0.1, h - tapa * 2, d - 0.1, hojas), 0, h / 2, -0.02, libro); // hojas
+    libro.rotation.y = giro;
+    pon(libro, 0, altura, 0, libros);
+    altura += h;
+  }
+  scene.add(libros);
 
   // ---------- control ----------
   const control = new THREE.Group();
