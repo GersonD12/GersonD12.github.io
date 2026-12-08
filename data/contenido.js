@@ -67,11 +67,11 @@ export const contenido = {
       'Trabajo con arquitectura limpia, Scrum y flujos de desarrollo asistidos por inteligencia artificial.',
     datos: { 'De': 'Totonicapán, Guatemala', 'Estudié': 'Ing. en Sistemas', 'Hago': 'Apps móviles y web' },
     ahora: {
-      'Aprendiendo': 'Animaciones 3D en la web',
-      'Escuchando': 'Tu canción del momento',
-      'Jugando': 'Tu juego del momento',
+      'Aprendiendo': 'Higgsfield, para crear imágenes con IA: con ella rediseñé los íconos de Calet',
+      'Escuchando': 'Música navideña tranquila: Frank Sinatra y Bing Crosby',
+      'Jugando': 'GTA 6, me llama la atención cómo evolucionan los gráficos',
     },
-    gustos: ['Videojuegos', 'Música', 'Café', 'Tecnología'],
+    gustos: ['Crear cosas', 'Tecnología', 'Estar con mi familia', 'La naturaleza', 'Música clásica', 'Leer la Biblia', 'Otras culturas', 'Videojuegos', 'Conquistadores, con cariño'],
     enlaces: [
       { texto: 'Escríbeme', url: 'mailto:gersonperez715@gmail.com' },
       // { texto: 'Descargar CV', url: 'assets/cv.pdf' },
@@ -84,6 +84,7 @@ export const contenido = {
       id: 'gran-karmel',
       puesto: 'Project Manager',
       lugar: 'Centro de Convenciones Gran Karmel',
+      corto: 'Gran Karmel',        // versión corta para las teclas de Tecnologías
       resumen: 'Software administrativo a la medida para el centro de convenciones más grande del occidente de Guatemala.',
       tecnologias: ['Next.js', 'NestJS', 'DigitalOcean', 'GitHub', 'Claude Code', 'Kanban', 'PRDs'],
       aprendizaje:
@@ -291,6 +292,7 @@ export const contenido = {
         { texto: 'jolom.app', url: 'https://jolom.app' },
         { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.jolom' },
         { texto: 'App Store', url: 'https://apps.apple.com/us/app/jolom/id6795984927' },
+        { texto: 'Ver el video', url: 'https://youtu.be/R7IslHYliHY' },   // mi experiencia hablando con negocios reales
       ],
       aprendizaje:
         'Jolom nació de un problema que yo mismo tenía: no saber si el barbero o estilista estaba disponible ese día. ' +
@@ -439,10 +441,11 @@ export const contenido = {
 
   // 🎮 Consola y control
   juegos: [
-    { nombre: 'Juego favorito 1', plataforma: 'Consola', nota: 'Por qué te gusta, en una frase.', emoji: '🗡️', color: '#5b3df5', portada: '' },
-    { nombre: 'Juego favorito 2', plataforma: 'Consola', nota: 'Las horas que le has metido.', emoji: '🏎️', color: '#e0412f' },
-    { nombre: 'Juego favorito 3', plataforma: 'PC', nota: 'Con quién lo juegas.', emoji: '⚽', color: '#1f9d55' },
-    { nombre: 'Juego favorito 4', plataforma: 'Móvil', nota: 'El que juegas en los builds lentos.', emoji: '👾', color: '#f59e0b' },
+    // portada: imagen vertical (3:4) en assets/juegos. Si no hay, se usa "emoji".
+    { nombre: 'Mortal Kombat', nota: 'Cualquier Mortal Kombat: todos me gustan.', portada: 'assets/juegos/mortal-kombat.jpg', emoji: '🐉', color: '#1f3b73' },
+    { nombre: 'Call of Duty: Zombies', nota: 'El modo Zombies me encanta.', portada: 'assets/juegos/call-of-duty-zombies.jpg', emoji: '🧟', color: '#3a1a10' },
+    { nombre: 'Fortnite', nota: 'Muy buenos recuerdos de la universidad.', portada: 'assets/juegos/fortnite.jpg', emoji: '🪂', color: '#3b6fd8' },
+    { nombre: 'Left 4 Dead', nota: 'Otro clásico de zombies entre mis favoritos.', portada: 'assets/juegos/left-4-dead.jpg', emoji: '🧟', color: '#1f5c2a' },
   ],
 
   // 📱 Teléfono en el trípode (las primeras 7 salen en su pantalla)
@@ -499,14 +502,25 @@ export const contenido = {
 
   // 🎧 Audífonos
   musica: {
-    // Pega el link de una playlist, álbum o canción de Spotify (o deja '').
-    // Ej: 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M'
+    // Opcional: link de una playlist de Spotify (se muestra el reproductor). '' = sin reproductor.
     playlist: '',
-    artistas: ['Artista 1', 'Artista 2', 'Artista 3', 'Artista 4'],
+    artistas: ['Michael Jackson', 'Bruno Mars', 'Frank Sinatra', 'Heritage Singers', 'André Rieu'],
+    // La primera canción es la que aparece "sonando" al abrir.
+    //   portada: imagen del álbum (assets/musica/). url: video de YouTube que se reproduce dentro del portafolio.
     canciones: [
-      { titulo: 'Canción 1', artista: 'Artista 1', url: '' },
-      { titulo: 'Canción 2', artista: 'Artista 2', url: '' },
-      { titulo: 'Canción 3', artista: 'Artista 3', url: '' },
+      { titulo: 'Strangers in the Night', artista: 'Frank Sinatra', album: 'Strangers in the Night', anio: 1966,
+        portada: 'assets/musica/strangers-in-the-night.jpg', url: 'https://youtu.be/Sek1vLw3s20' },
+      { titulo: 'Thriller', artista: 'Michael Jackson', album: 'Thriller', anio: 1982,
+        portada: 'assets/musica/thriller.jpg', url: 'https://youtu.be/-e-y-1VRZ3I' },
+      { titulo: "Nothin' on You", artista: 'B.o.B ft. Bruno Mars', album: 'B.o.B Presents: The Adventures of Bobby Ray', anio: 2010,
+        portada: 'assets/musica/nothin-on-you.jpg', url: 'https://youtu.be/8PTDv_szmL0' },
+      // No encontré su álbum en las tiendas: la portada es un cuadro del video.
+      { titulo: 'A Broken Heart', artista: 'Heritage Singers',
+        portada: 'assets/musica/a-broken-heart.jpg', url: 'https://youtu.be/KHWXa0Kq1oI' },
+      { titulo: 'Peacespeaker (en vivo desde Praga)', artista: 'Heritage Singers', album: 'Peacespeaker',
+        portada: 'assets/musica/peacespeaker.jpg', url: 'https://youtu.be/lF8BTMZO0Jg' },
+      { titulo: 'La vie en rose', artista: 'André Rieu', album: 'Music of the Night',   // por la música clásica · versión oficial de su canal en YouTube Music
+        portada: 'assets/musica/la-vie-en-rose.jpg', url: 'https://youtu.be/4fvy8pHpfPI' },
     ],
   },
 

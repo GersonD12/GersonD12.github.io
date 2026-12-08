@@ -23,6 +23,12 @@ const color = (c, defecto = '#5b8cff') => (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(
 const lista = (a) => (Array.isArray(a) ? a : []);
 const parrafos = (t) => esc(t).split(/\n\s*\n/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
 
+// id de un video de YouTube (youtu.be/ID, watch?v=ID, shorts/ID) para mostrar su miniatura
+function youtubeId(link) {
+  const m = String(link || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
 function spotify(link) {
   const m = String(link || '').match(/open\.spotify\.com\/(?:intl-\w+\/)?(?:embed\/)?(playlist|album|artist|track|show|episode)\/([A-Za-z0-9]+)/);
   return m ? { url: `https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`, alto: m[1] === 'track' ? 152 : 352 } : null;
@@ -136,6 +142,67 @@ const tarjetaRed = (r) => `
   </a>`;
 
 // ---------- vistas ----------
+// ---------- música: "Sonando ahora" ----------
+const portadaImg = (c) =>
+  c.portada || youtubeId(c.url)
+    ? `<img src="${esc(c.portada || `https://i.ytimg.com/vi/${youtubeId(c.url)}/hqdefault.jpg`)}" alt="" loading="lazy">`
+    : '<span class="portada__vacia"></span>';
+
+// url() dentro de una variable CSS se resolvería desde css/: se pasa la dirección completa
+const fondoPortada = (c) => (c?.portada ? `url('${esc(new URL(c.portada, location.href).href)}')` : 'none');
+
+// Disco destacado: funda con la portada y un vinilo que sale y gira mientras suena
+const disco = (c) => `
+  <div class="disco__arte">
+    <div class="vinilo" aria-hidden="true"><div class="vinilo__giro"><span style="background-image:url('${esc(c.portada || '')}')"></span></div></div>
+    <div class="disco__funda">${portadaImg(c)}</div>
+  </div>
+  <div class="disco__info">
+    <small>Sonando ahora</small>
+    <strong>${esc(c.titulo)}</strong>
+    <p>${esc(c.artista)}</p>
+    ${c.album ? `<p class="disco__album">${esc(c.album)}${c.anio ? ` · ${esc(c.anio)}` : ''}</p>` : ''}
+    ${youtubeId(c.url)
+      ? `<div class="disco__botones">
+          <button class="boton" type="button" data-reproducir>▶ Escuchar</button>
+          <a class="disco__yt" href="${enlace(c.url)}" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+        </div>`
+      : c.url ? `<div class="disco__botones"><a class="boton" href="${enlace(c.url)}" target="_blank" rel="noopener">Escuchar ↗</a></div>` : ''}
+  </div>`;
+
+function elegirCancion(i) {
+  const c = lista(C.musica?.canciones)[i];
+  const seccion = cuerpo.querySelector('.musica');
+  if (!c || !seccion) return;
+  seccion.classList.remove('sonando');
+  seccion.style.setProperty('--portada', fondoPortada(c));
+  seccion.dataset.actual = i;
+  cuerpo.querySelector('[data-disco]').innerHTML = disco(c);
+  const video = cuerpo.querySelector('[data-video]');
+  video.innerHTML = '';
+  video.hidden = true;
+  cuerpo.querySelectorAll('[data-cancion]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cancion == i)));
+}
+
+function reproducir() {
+  const seccion = cuerpo.querySelector('.musica');
+  const c = lista(C.musica?.canciones)[Number(seccion?.dataset.actual || 0)];
+  const id = youtubeId(c?.url);
+  if (!id) return;
+  const boton = cuerpo.querySelector('[data-reproducir]');
+  const video = cuerpo.querySelector('[data-video]');
+  const sonando = seccion.classList.toggle('sonando');
+  if (boton) boton.textContent = sonando ? '■ Detener' : '▶ Escuchar';
+  if (!sonando) {
+    video.innerHTML = ''; // quitar el iframe detiene el video
+    video.hidden = true;
+    return;
+  }
+  video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(c.titulo)} · ${esc(c.artista)}"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  video.hidden = false;
+}
+
 const vistas = {
   sobreMi: () => {
     const s = C.sobreMi || {};
@@ -204,29 +271,36 @@ const vistas = {
 
   musica: () => {
     const m = C.musica || {};
+    const canciones = lista(m.canciones);
     const sp = spotify(m.playlist);
-    return (
-      cabecera('🎧', 'Mi música', 'Lo que suena mientras programo') +
-      (sp
-        ? `<iframe class="spotify" src="${sp.url}" height="${sp.alto}" loading="lazy" title="Mi música en Spotify"
-             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`
-        : '') +
-      (lista(m.artistas).length
-        ? `<h3 class="m-sub">Artistas en repetición</h3><div class="chips">${m.artistas.map((a) => `<span>${esc(a)}</span>`).join('')}</div>`
-        : '') +
-      (lista(m.canciones).length
-        ? `<h3 class="m-sub">Canciones favoritas</h3><ol class="canciones">${m.canciones
-            .map(
-              (c, i) => `
-          <li>
-            <span class="num">${String(i + 1).padStart(2, '0')}</span>
-            <div><strong>${esc(c.titulo)}</strong><small>${esc(c.artista)}</small></div>
-            ${c.url ? `<a href="${enlace(c.url)}" target="_blank" rel="noopener" aria-label="Escuchar ${esc(c.titulo)}">▶</a>` : ''}
-          </li>`,
-            )
-            .join('')}</ol>`
-        : '')
-    );
+    const artistas = lista(m.artistas).map(esc);
+    return `
+      <section class="musica" style="--portada:${fondoPortada(canciones[0])}">
+        <div class="musica__fondo" aria-hidden="true"></div>
+        <header class="musica__cabeza">
+          <h2 id="modal-titulo">Mi música</h2>
+          <p>Lo que suena mientras programo</p>
+        </header>
+        ${canciones.length ? `<div class="disco" data-disco>${disco(canciones[0])}</div><div class="musica__video" data-video hidden></div>` : ''}
+        ${canciones.length > 1
+          ? `<h3 class="m-sub">Mi lista</h3><div class="portadas">${canciones
+              .map(
+                (c, i) => `
+            <button class="portada" type="button" data-cancion="${i}" aria-pressed="${i === 0}">
+              ${portadaImg(c)}
+              <strong>${esc(c.titulo)}</strong><small>${esc(c.artista)}</small>
+            </button>`,
+              )
+              .join('')}</div>`
+          : ''}
+        ${sp
+          ? `<iframe class="spotify" src="${sp.url}" height="${sp.alto}" loading="lazy" title="Mi música en Spotify"
+               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`
+          : ''}
+        ${artistas.length
+          ? `<p class="musica__artistas">En repetición: ${artistas.length > 1 ? artistas.slice(0, -1).join(', ') + ' y ' + artistas.at(-1) : artistas[0]}</p>`
+          : ''}
+      </section>`;
   },
 
   tecnologias: () =>
@@ -270,7 +344,7 @@ function aniosDe(t) {
 function usadaEn(t) {
   const nombres = [t.nombre, ...lista(t.alias)].map((n) => n.toLowerCase());
   const tiene = (x) => lista(x.tecnologias).some((n) => nombres.includes(String(n).toLowerCase()));
-  return [...lista(C.proyectos).filter(tiene).map((p) => p.nombre), ...lista(C.experiencia).filter(tiene).map((e) => e.lugar)];
+  return [...lista(C.proyectos).filter(tiene).map((p) => p.nombre), ...lista(C.experiencia).filter(tiene).map((e) => e.corto || e.lugar)];
 }
 
 function tecla(t) {
@@ -280,7 +354,7 @@ function tecla(t) {
     <div class="tecla" style="--c:${color(t.color, '#40c4ff')}">
       <span class="tecla__nombre">${esc(t.nombre)}</span>
       ${anios || t.enUso ? `<span class="tecla__exp">${esc(anios)}${t.enUso ? `<b class="tecla__uso">${anios ? ' · ' : ''}en uso</b>` : ''}</span>` : ''}
-      ${donde.length ? `<span class="tecla__donde">${donde.slice(0, 3).map((n) => esc(n).replace(/ /g, '&nbsp;')).join(' · ')}${donde.length > 3 ? ` +${donde.length - 3}` : ''}</span>` : ''}
+      ${donde.length ? `<span class="tecla__donde">${donde.slice(0, 3).map((n) => `<i title="${esc(n)}">${esc(n)}</i>`).join('')}${donde.length > 3 ? `<i>+${donde.length - 3}</i>` : ''}</span>` : ''}
     </div>`;
 }
 
@@ -322,6 +396,9 @@ modal.addEventListener('click', (e) => {
   // botones que llevan a otra sección (p. ej. "Ver mi trayectoria"): main.js decide si acerca la cámara
   const seccion = e.target.closest('[data-abrir]');
   if (seccion) return document.dispatchEvent(new CustomEvent('ir-a-seccion', { detail: seccion.dataset.abrir }));
+  const cancion = e.target.closest('[data-cancion]');
+  if (cancion) return elegirCancion(Number(cancion.dataset.cancion));
+  if (e.target.closest('[data-reproducir]')) return reproducir();
   const boton = e.target.closest('[data-proyecto]');
   if (boton) {
     const p = lista(C.proyectos).find((x) => x.id === boton.dataset.proyecto);
