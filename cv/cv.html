@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV · Gerson Pérez Menchú</title>
+<!-- CV de una página según cv/FORMATO.md. Contenido tomado de data/contenido.js.
+     PDF: Chrome → Imprimir → Guardar como PDF (tamaño Carta, sin encabezados). -->
+<style>
+  @page { size: letter; margin: 0.38in 0.48in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9pt; line-height: 1.24; color: #1f2328;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  header { margin-bottom: 5pt; }
+  h1 { font-size: 21pt; font-weight: 700; letter-spacing: -0.2pt; color: #111; line-height: 1.1; }
+  .titular { font-size: 10.5pt; font-weight: 600; color: #1d4f91; margin-top: 2pt; }
+  .contacto { margin-top: 3pt; color: #444; }
+  .contacto a { color: #1d4f91; }
+  .contacto .sep { color: #999; margin: 0 4pt; }
+  h2 {
+    font-size: 10.5pt; font-weight: 700; color: #1d4f91; text-transform: uppercase; letter-spacing: 0.6pt;
+    border-bottom: 1.2px solid #1d4f91; padding-bottom: 1.5pt; margin: 7pt 0 3.5pt;
+  }
+  p.perfil { text-align: justify; }
+  .entrada { margin-bottom: 4pt; }
+  .entrada:last-child { margin-bottom: 0; }
+  .cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .cabecera .rol { font-weight: 700; }
+  .cabecera .rol .lugar { font-weight: 600; color: #333; }
+  .cabecera .fecha { color: #555; white-space: nowrap; font-size: 8.8pt; }
+  ul { margin: 1.5pt 0 0 13pt; }
+  li { margin-bottom: 0.5pt; padding-left: 1pt; }
+  li::marker { color: #1d4f91; }
+  .competencias li { list-style: none; margin-left: -13pt; }
+  .competencias b { color: #111; }
+  .columnas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16pt; row-gap: 5pt; }
+  .columnas .titulo { font-weight: 700; }
+  .columnas .meta { color: #555; font-size: 8.8pt; }
+  .columnas p { margin-top: 1pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Gerson Pérez Menchú</h1>
+  <div class="titular">Desarrollador de software | Flutter · Node.js · React · Firebase</div>
+  <div class="contacto">
+    Totonicapán, Guatemala<span class="sep">·</span><a href="mailto:gersonperez715@gmail.com">gersonperez715@gmail.com</a><span class="sep">·</span><a href="https://www.linkedin.com/in/gerson-p-m-290188347/">LinkedIn</a><span class="sep">·</span><a href="https://gersond12.github.io/">Portafolio</a><span class="sep">·</span><a href="https://play.google.com/store/apps/details?id=com.gersonpm.calet">Calet en Google Play</a><span class="sep">·</span><a href="https://www.tiktok.com/@dreamlab77">DreamLab en TikTok</a>
+  </div>
+</header>
+
+<h2>Perfil profesional</h2>
+<p class="perfil">Ingeniero en Sistemas con más de 2 años de experiencia profesional desarrollando y optimizando soluciones web y móviles. Experiencia con Flutter, Node.js, React, Firebase, PostgreSQL, Azure SQL Database y Python; optimización de consultas, tiempos de carga e interfaces de aplicaciones de gestión. Conocimientos en arquitectura limpia, Scrum, Kanban y configuración de flujos de desarrollo asistidos por inteligencia artificial. Creador de Calet, red social móvil publicada con 800 usuarios registrados.</p>
+
+<h2>Experiencia profesional</h2>
+<div class="entrada">
+  <div class="cabecera"><span class="rol">Project Manager <span class="lugar">| Centro de Convenciones Gran Karmel</span></span><span class="fecha">sep 2026 – actualidad</span></div>
+  <ul>
+    <li>Lidero como Project Manager a un equipo de 5 personas en el desarrollo de un software administrativo a la medida para el Centro de Convenciones Gran Karmel, el más grande del occidente de Guatemala.</li>
+    <li>Coordino al equipo: delego tareas, doy seguimiento a los requerimientos y defino cómo se integra la IA en el flujo de desarrollo.</li>
+    <li>Impulsé el uso de agentes de IA (Claude Code) en el equipo para acelerar el desarrollo sin perder de vista lo que el negocio necesita.</li>
+    <li>Organizo el trabajo por hitos con Kanban y PRDs; el sistema se construye con Next.js, NestJS y DigitalOcean.</li>
+  </ul>
+</div>
+<div class="entrada">
+  <div class="cabecera"><span class="rol">Desarrollador Junior <span class="lugar">| Cooperativa Salcajá</span></span><span class="fecha">abr 2025 – may 2026</span></div>
+  <ul>
+    <li>Desarrollé y mantuve soluciones web y móviles para registrar, consultar y dar seguimiento a gestiones internas y relacionadas con clientes.</li>
+    <li>Mejoré interfaces y experiencia de usuario en aplicaciones de gestión utilizadas en procesos operativos.</li>
+    <li>Optimicé estructuras y consultas de bases de datos para obtener mejores tiempos de respuesta y reducir tiempos de carga.</li>
+    <li>Implementé funcionalidades con Node.js, React, Flutter, Firebase, Python, PostgreSQL y Azure SQL Database.</li>
+    <li>Participé en análisis, desarrollo, pruebas, corrección y mejora continua dentro de equipos de trabajo con Scrum.</li>
+  </ul>
+</div>
+<div class="entrada">
+  <div class="cabecera"><span class="rol">Piloto <span class="lugar">| Smash Innovation</span></span><span class="fecha">ene 2024 – mar 2024</span></div>
+  <ul>
+    <li>Desarrollo de prototipos tecnológicos junto a la Red Nacional de Grupos Gestores, la Unión Europea y estudiantes de la Universidad de Chile.</li>
+    <li>Diseñé junto a mi equipo el prototipo de una herramienta para gestionar el proceso de producción de una empresa de calzado de Quetzaltenango.</li>
+  </ul>
+</div>
+
+<h2>Proyecto destacado</h2>
+<div class="entrada">
+  <div class="cabecera"><span class="rol"><a href="https://calet.app">Calet</a> <span class="lugar">| Creador y desarrollador principal · calet.app</span></span><span class="fecha">abr 2026 – actualidad</span></div>
+  <ul>
+    <li>Diseñé y desarrollé una red social móvil con Flutter y Firebase para Android e iOS, publicada el 1 de abril de 2026, con 800 usuarios registrados y más de 1,000 descargas en Google Play.</li>
+    <li>Construí un dashboard de administración en Next.js para seguimiento, moderación y baneo de usuarios, soporte, preguntas frecuentes y seguridad, y una landing page con enlaces que abren el contenido directo en la app.</li>
+    <li>Implementé autenticación, estructura y consultas de datos, almacenamiento de imágenes y lógica de backend con Authentication, Firestore, Storage y Cloud Functions.</li>
+    <li>Apliqué arquitectura limpia para separar responsabilidades y facilitar el mantenimiento y crecimiento del proyecto.</li>
+    <li>Optimicé consultas, manejo de imágenes y rendimiento para mejorar la experiencia y los tiempos de carga en dispositivos móviles.</li>
+  </ul>
+</div>
+
+<h2>Competencias técnicas</h2>
+<ul class="competencias">
+  <li><b>Tecnologías principales:</b> Flutter, Dart, JavaScript, Node.js, NestJS, React, Next.js, Python y C#</li>
+  <li><b>Bases de datos y cloud:</b> PostgreSQL, Azure SQL Database, SQL Server, MySQL, MongoDB, Firebase, DigitalOcean y Azure (1 año)</li>
+  <li><b>Firebase:</b> Cloud Firestore, Authentication, Storage y Cloud Functions</li>
+  <li><b>Herramientas:</b> Visual Studio Code, Cursor, Claude, Claude Code y Codex</li>
+  <li><b>Prácticas:</b> Git, arquitectura limpia, optimización móvil, Scrum, Kanban, PRDs, gestión por hitos y desarrollo asistido por IA</li>
+  <li><b>Idiomas:</b> Español nativo e inglés A1 básico</li>
+</ul>
+
+<h2>Formación y experiencia adicional</h2>
+<div class="columnas">
+  <div>
+    <div class="titulo">Ingeniería en Sistemas, Informática y Ciencias de la Computación</div>
+    <div class="meta">Universidad Mesoamericana, Quetzaltenango · 2020 – 2024</div>
+    <p>Becario y segundo lugar en las Olimpiadas de Programación Avanzada de la universidad.</p>
+  </div>
+  <div>
+    <div class="titulo"><a href="https://jolom.app">Jolom</a> · app de reservas</div>
+    <div class="meta">Google Play y App Store · 2026 – actualidad</div>
+    <p>Hecha en Flutter y Firebase para barberías y peluquerías, con roles de cliente, negocio y profesional.</p>
+  </div>
+  <div>
+    <div class="titulo"><a href="https://play.google.com/store/apps/details?id=com.gersonpm.bibliat">Biblia t</a> · app de lectura</div>
+    <div class="meta">Google Play y App Store · dic 2026 – actualidad</div>
+    <p>Biblia offline-first en 3 idiomas, hecha con Flutter y Firebase, sin cuenta, anuncios ni rastreo.</p>
+  </div>
+  <div>
+    <div class="titulo">Itzam Wars · videojuego 3D</div>
+    <div class="meta">Proyecto universitario · Unity y Blender</div>
+    <p>Publicado en Google Play; programación y modelado 3D. Único proyecto de la clase publicado en la tienda.</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -39,12 +39,12 @@ export const contenido = {
     correo: 'gersonperez715@gmail.com',
     enlaces: [
       { texto: 'LinkedIn', url: 'https://www.linkedin.com/in/gerson-p-m-290188347/' },
-      { texto: 'GitHub', url: 'https://github.com/GersonD12' },
+      { texto: 'Portafolio', url: 'https://gersond12.github.io/' },
       { texto: 'Calet en Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.calet' },
       { texto: 'DreamLab en TikTok', url: 'https://www.tiktok.com/@dreamlab77' },
     ],
     perfil:
-      'Ingeniero en Sistemas con más de un año de experiencia profesional desarrollando y optimizando soluciones web y móviles. ' +
+      'Ingeniero en Sistemas con más de 2 años de experiencia profesional desarrollando y optimizando soluciones web y móviles. ' +
       'Experiencia con Flutter, Node.js, React, Firebase, PostgreSQL, Azure SQL Database y Python; optimización de consultas, tiempos ' +
       'de carga e interfaces de aplicaciones de gestión. Conocimientos en arquitectura limpia, Scrum, Kanban y configuración de flujos de ' +
       'desarrollo asistidos por inteligencia artificial. Creador de Calet, red social móvil publicada con 800 usuarios registrados.',
@@ -236,7 +236,7 @@ export const contenido = {
       enlaces: [
         { texto: 'calet.app', url: 'https://calet.app' },
         { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.calet' },
-        { texto: 'App Store', url: 'https://apps.apple.com/app/calet/id6761416439' },
+        { texto: 'App Store', url: 'https://apps.apple.com/us/app/calet/id6761416439' },
       ],
       aprendizaje:
         'Lo más difícil no fue programar: fue perder el miedo a publicar. El papeleo de las tiendas, las esperas y los rechazos ' +
@@ -291,7 +291,7 @@ export const contenido = {
       enlaces: [
         { texto: 'jolom.app', url: 'https://jolom.app' },
         { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.jolom' },
-        { texto: 'App Store', url: 'https://apps.apple.com/us/app/jolom/id6795984927' },
+        { texto: 'App Store', url: 'https://apps.apple.com/gt/app/jolom/id6795984927' },   // solo está en tiendas de Latinoamérica: con /us/ da error
         { texto: 'Ver el video', url: 'https://youtu.be/R7IslHYliHY' },   // mi experiencia hablando con negocios reales
       ],
       aprendizaje:
@@ -338,7 +338,7 @@ export const contenido = {
       datos: { 'Lanzamiento': 'Dic 2026', 'Categoría': 'Libros y consulta', 'Idiomas': 'Español · Inglés · Portugués', 'Plataformas': 'Android · iOS', 'Estado': 'En producción' },
       enlaces: [
         { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.bibliat' },
-        // { texto: 'App Store', url: '' },   // ⚠️ falta el link
+        // { texto: 'App Store', url: 'https://apps.apple.com/us/app/biblia-t/id6844271630' },   // ⚠️ en revisión de Apple (8 dic 2026): activar cuando la aprueben
       ],
       aprendizaje:
         'Hice Biblia t para mí. Creo en Dios y me gusta leer la Biblia, pero las apps que encontraba estaban llenas de ' +
