@@ -175,6 +175,19 @@ body {
 .volver:hover { background: rgba(60, 50, 44, 0.85); }
 .volver:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .volver[hidden] { display: none; }
+/* en celular: abajo, centrado sobre el menú, para no tapar el nombre */
+@media (max-width: 600px) {
+  .marca { max-width: calc(100vw - 48px); }
+  .volver {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 66px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
 
 /* ---------- pantalla de carga ---------- */
 .carga {
