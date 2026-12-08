@@ -338,7 +338,7 @@ export const contenido = {
       datos: { 'Lanzamiento': 'Dic 2026', 'Categoría': 'Libros y consulta', 'Idiomas': 'Español · Inglés · Portugués', 'Plataformas': 'Android · iOS', 'Estado': 'En producción' },
       enlaces: [
         { texto: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.gersonpm.bibliat' },
-        // { texto: 'App Store', url: 'https://apps.apple.com/us/app/biblia-t/id6844271630' },   // ⚠️ en revisión de Apple (8 dic 2026): activar cuando la aprueben
+        { texto: 'App Store', url: 'https://apps.apple.com/us/app/biblia-t/id6844271630' },
       ],
       aprendizaje:
         'Hice Biblia t para mí. Creo en Dios y me gusta leer la Biblia, pero las apps que encontraba estaban llenas de ' +
